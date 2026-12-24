@@ -1,0 +1,30 @@
+table_name,column_name,non_null_completeness_pct,rule_note
+fact_contract_monthly_snapshot,snapshot_date,100.0,Wajib 100%
+fact_contract_monthly_snapshot,masked_contract_id,100.0,Wajib 100%
+fact_contract_monthly_snapshot,masked_group_id,100.0,Wajib 100%
+fact_contract_monthly_snapshot,product_scheme,100.0,Wajib 100%
+fact_contract_monthly_snapshot,kskc_code,100.0,Wajib 100%
+fact_contract_monthly_snapshot,mob,100.0,Wajib 100%
+fact_contract_monthly_snapshot,installment_seq_no,96.5,Conditional (NULL khusus Factoring berbasis invoice)
+fact_contract_monthly_snapshot,contract_status,100.0,Wajib 100%
+fact_contract_monthly_snapshot,dpd_days,100.0,Wajib 100%
+fact_contract_monthly_snapshot,outstanding_principal_juta,100.0,Wajib 100%
+fact_contract_monthly_snapshot,gross_receivable_juta,100.0,Wajib 100%
+fact_contract_monthly_snapshot,restructured_flag,100.0,Wajib 100%
+fact_contract_monthly_snapshot,psak109_stage_official_ref,100.0,Wajib 100%
+dim_contract_origination,masked_contract_id,100.0,Wajib 100%
+dim_contract_origination,masked_group_id,100.0,Wajib 100%
+dim_contract_origination,product_scheme,100.0,Wajib 100%
+dim_contract_origination,economic_sector,100.0,Wajib 100%
+dim_contract_origination,kskc_code,100.0,Wajib 100%
+dim_contract_origination,rule96_grade,100.0,Wajib 100%
+dim_contract_origination,asset_brand_category,100.0,Wajib 100%
+dim_contract_origination,payor_masked_id,11.59,Conditional (Terisi 100% khusus skema Factoring)
+dim_contract_origination,disbursement_date,100.0,Wajib 100%
+dim_contract_origination,vintage_month,100.0,Wajib 100%
+dim_contract_origination,tenor_months,100.0,Wajib 100%
+dim_contract_origination,initial_principal_juta,100.0,Wajib 100%
+dim_obligor_group,masked_group_id,100.0,Wajib 100%
+dim_obligor_group,economic_sector,100.0,Wajib 100%
+dim_obligor_group,primary_kskc,100.0,Wajib 100%
+dim_obligor_group,rule96_grade,100.0,Wajib 100%

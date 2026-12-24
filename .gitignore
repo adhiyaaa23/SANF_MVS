@@ -1,0 +1,36 @@
+# Python & Test Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual Environments & Local Secrets
+.venv/
+venv/
+ENV/
+.env
+.streamlit/secrets.toml
+09_Working_PoC_Prototype/.streamlit/secrets.toml
+
+# Regenerable Local SQLite Binary (auto-bootstrapped by 01_generate_synthetic_dw.py)
+*.db
+*.sqlite
+*.sqlite3
+
+# Private Candidate Interview Prep & Internal Working Prompts (Kept Local Only)
+08_User_Interview_Prep/
+08_User_Interview_Prep.zip
+MASTER_PROMPT_SANF_ANTIGRAVITY.md
+REVISION_REPORT.md
+07_Presentation/Employee_Perspective_Revision_Report.md
+07_Presentation/backup_pre_employee_perspective/
+
+# OS & Office Temporary Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*.xlsx
+~$*.pptx
+~$*.docx

@@ -1,0 +1,12 @@
+flowchart LR
+    W["1. Risk Management Data Warehouse<br/>(existing, READ-ONLY)"] --> P["2. Data Preparation<br/>masking ID, standardisasi kode,<br/>kontrol kualitas"]
+    P --> V["3. Analytical View<br/>view kontrak / grup / segmen<br/>+ kamus metrik tunggal"]
+    V --> R["4. Risk Indicator Calculation<br/>DETECT: roll-rate, vintage, pita persentil<br/>DIAGNOSE: segmentasi aturan<br/>PRIORITIZE: matriks sinyal x eksposur"]
+    R --> T["5. Tableau Dashboard<br/>(existing environment)"]
+    T --> D["6. Operational Decision Support<br/>daftar tinjauan untuk MANUSIA<br/>(tanpa keputusan kredit otomatis)"]
+    T -.-> E["Executive View<br/>ringkas, terhadap limit resmi & rujukan"]
+    T -.-> O["Operational View<br/>daftar tinjauan + drill-down tersamarkan"]
+    G["Kontrol lintas tahap:<br/>least-privilege, penyamaran,<br/>tanpa ekspor data nasabah,<br/>tanpa modifikasi sistem inti"] -.-> W
+    G -.-> P
+    G -.-> T
+    F["Fallback: data agregat / sintetis<br/>bila akses kontrak tidak tersedia"] -.-> V

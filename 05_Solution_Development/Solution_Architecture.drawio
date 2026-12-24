@@ -1,0 +1,57 @@
+<mxfile host="app.diagrams.net" modified="2026-12-11T13:00:00.000Z" agent="Antigravity" version="24.0.0" type="device">
+  <diagram id="sanf-solution-architecture" name="Arsitektur Konseptual Solusi C">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="ARSITEKTUR KONSEPTUAL — Alternatif C (bertahap): DETECT → DIAGNOSE → PRIORITIZE&#xa;Rancangan konseptual; struktur data internal SANF belum diketahui" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F2C59;fontColor=#FFFFFF;strokeColor=#0F2C59;fontStyle=1;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="30" y="20" width="1540" height="55" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="s1" value="1. Risk Management Data Warehouse&#xa;(existing, READ-ONLY)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#1D5D9B;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="200" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="2. Data Preparation&#xa;masking ID, standardisasi kode,&#xa;kontrol kualitas" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F0DA;strokeColor=#2E7D32;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="300" y="200" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="3. Analytical View&#xa;view kontrak / grup / segmen&#xa;+ kamus metrik tunggal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#B8860B;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="570" y="200" width="220" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="4. Risk Indicator Calculation&#xa;DETECT: roll-rate, vintage, pita persentil&#xa;DIAGNOSE: segmentasi aturan&#xa;PRIORITIZE: matriks sinyal x eksposur" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4D6;strokeColor=#C65102;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="190" width="250" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="5. Tableau Dashboard&#xa;(existing environment)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4D9F2;strokeColor=#6A1B9A;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1140" y="200" width="200" height="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="s6" value="6. Operational Decision Support&#xa;daftar tinjauan untuk MANUSIA&#xa;(tanpa keputusan kredit otomatis)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECEFF1;strokeColor=#37474F;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1390" y="200" width="180" height="100" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="e12" style="endArrow=classic;strokeWidth=2.5;strokeColor=#0F2C59;" edge="1" parent="1" source="s1" target="s2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e23" style="endArrow=classic;strokeWidth=2.5;strokeColor=#0F2C59;" edge="1" parent="1" source="s2" target="s3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e34" style="endArrow=classic;strokeWidth=2.5;strokeColor=#0F2C59;" edge="1" parent="1" source="s3" target="s4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e45" style="endArrow=classic;strokeWidth=2.5;strokeColor=#0F2C59;" edge="1" parent="1" source="s4" target="s5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e56" style="endArrow=classic;strokeWidth=2.5;strokeColor=#0F2C59;" edge="1" parent="1" source="s5" target="s6"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="exec" value="Executive View&#xa;ringkas; posisi terhadap limit resmi &amp; pita rujukan; penyumbang utama" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FD;strokeColor=#1D5D9B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="400" width="250" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="oper" value="Operational View&#xa;daftar tinjauan berperingkat; drill-down tersamarkan; konteks kontrak/grup" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F8FD;strokeColor=#1D5D9B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1310" y="400" width="260" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="ee" style="endArrow=classic;dashed=1;strokeWidth=2;strokeColor=#6A1B9A;" edge="1" parent="1" source="s5" target="exec"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="eo" style="endArrow=classic;dashed=1;strokeWidth=2;strokeColor=#6A1B9A;" edge="1" parent="1" source="s5" target="oper"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="gov" value="KONTROL LINTAS TAHAP: least-privilege &amp; read-only; penyamaran pengenal; tanpa ekspor data nasabah; tanpa modifikasi sistem inti; tanpa keputusan kredit otomatis" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFDE7;strokeColor=#FBC02D;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="400" width="620" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="fb" value="FALLBACK: data agregat bulanan per segmen atau dataset sintetis bila akses tingkat kontrak / riwayat snapshot tidak tersedia" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;strokeColor=#EF6C00;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="680" y="400" width="300" height="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="stage" value="TAHAPAN BERGERBANG: Tahap 1 DETECT (= Alternatif A) → Tahap 2 DIAGNOSE → Tahap 3 PRIORITIZE. Setiap gerbang bergantung pada hasil baseline audit; berhenti di Tahap 1 adalah hasil yang sah." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#2E7D32;fontSize=11;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="30" y="520" width="950" height="60" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,181 @@
+snapshot_date,payor_masked_id,kskc_code,economic_sector,active_invoice_cnt,factoring_principal_juta,past_due_1_10_juta,past_due_11_30_juta,past_due_ge_31_juta
+2025-01-31,PAYOR-SYN-01,KSKC-Berau,Kehutanan,1,5440.08,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-03,KSKC-Samarinda,Pertambangan Non-Batu Bara,1,1569.9,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-10,KP-Jakarta,Pertambangan Batu Bara,1,2031.18,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,5884.06,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-11,KSKC-Medan,Pertambangan Batu Bara,1,1856.08,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-14,KSKC-Lampung,Transportasi & Logistik,1,3599.07,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-15,KSKC-Jambi,Pertambangan Batu Bara,1,3655.82,0.0,0.0,0.0
+2025-01-31,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,3687.5,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-01,KSKC-Berau,Kehutanan,1,4236.99,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-01,KSKC-Samarinda,Pertambangan Non-Batu Bara,1,4433.34,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-03,KSKC-Samarinda,Pertambangan Non-Batu Bara,1,1100.97,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,2406.27,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,4530.73,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-10,KSKC-Palembang,Pertambangan Non-Batu Bara,1,4112.53,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-13,KSKC-Banjarmasin,Transportasi & Logistik,1,6984.58,0.0,0.0,0.0
+2025-02-28,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,3122.08,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-01,KSKC-Berau,Kehutanan,1,3033.89,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-01,KSKC-Samarinda,Pertambangan Non-Batu Bara,1,2394.0,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-03,KSKC-Samarinda,Pertambangan Non-Batu Bara,1,632.04,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,2037.31,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,3177.39,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,2827.4,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-10,KSKC-Palembang,Pertambangan Non-Batu Bara,1,2851.35,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-13,KSKC-Banjarmasin,Transportasi & Logistik,1,3771.67,0.0,0.0,0.0
+2025-03-31,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,2556.67,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-01,KSKC-Berau,Kehutanan,1,1830.8,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-04,KSKC-Samarinda,Pertambangan Batu Bara,1,4507.76,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,1668.35,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-09,KP-Jakarta,Pertambangan Batu Bara,1,6250.03,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,1824.06,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,1526.8,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-10,KSKC-Lampung,Transportasi & Logistik,1,13417.63,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-10,KSKC-Palembang,Pertambangan Non-Batu Bara,1,1590.18,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-15,KSKC-Balikpapan,Transportasi & Logistik,1,5323.24,0.0,0.0,0.0
+2025-04-30,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,1991.25,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-04,KSKC-Samarinda,Pertambangan Batu Bara,1,3470.98,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,1299.39,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-09,KP-Jakarta,Pertambangan Batu Bara,1,3375.02,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-10,KSKC-Lampung,Transportasi & Logistik,1,7245.52,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-10,KSKC-Samarinda,Kehutanan,1,7377.55,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-13,KSKC-Cikarang,Transportasi & Logistik,1,10602.59,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-14,KSKC-Samarinda,Pertambangan Batu Bara,1,4622.22,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-15,KSKC-Balikpapan,Transportasi & Logistik,1,3690.78,0.0,0.0,0.0
+2025-05-31,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,1425.83,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,10800.86,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-04,KSKC-Samarinda,Pertambangan Batu Bara,1,2434.19,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,930.42,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-08,KSKC-Surabaya,Pertambangan Batu Bara,1,2878.32,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-10,KSKC-Balikpapan,Pertambangan Batu Bara,1,14292.3,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,2586.26,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,6618.04,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-10,KSKC-Kendari,Kehutanan,1,2569.62,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-10,KSKC-Samarinda,Kehutanan,1,5115.1,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-13,KSKC-Cikarang,Transportasi & Logistik,1,5725.4,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-13,KSKC-Cilegon,Pertambangan Batu Bara,1,6080.09,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,3410.48,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-14,KSKC-Samarinda,Pertambangan Batu Bara,1,3559.11,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-15,KSKC-Balikpapan,Transportasi & Logistik,1,2058.32,0.0,0.0,0.0
+2025-06-30,PAYOR-SYN-15,KSKC-Surabaya,Transportasi & Logistik,1,860.42,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,9144.73,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-02,KSKC-Pekanbaru,Pertambangan Batu Bara,1,4773.91,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-04,KSKC-Samarinda,Pertambangan Batu Bara,1,1397.41,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-08,KSKC-Lampung,Pertambangan Batu Bara,1,561.46,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-08,KSKC-Surabaya,Pertambangan Batu Bara,1,1554.29,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Balikpapan,Pertambangan Batu Bara,1,12100.81,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,1793.14,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Cilegon,Konstruksi,1,2115.72,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,5603.27,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Kendari,Kehutanan,1,1781.6,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-10,KSKC-Samarinda,Kehutanan,1,2852.65,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-13,KSKC-Cilegon,Pertambangan Batu Bara,1,3283.25,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,2887.54,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-14,KSKC-Samarinda,Pertambangan Batu Bara,1,2496.0,0.0,0.0,0.0
+2025-07-31,PAYOR-SYN-15,KSKC-Cilegon,Kehutanan,1,11448.07,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,7488.6,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-02,KSKC-Pekanbaru,Pertambangan Batu Bara,1,3309.91,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-10,KSKC-Balikpapan,Pertambangan Batu Bara,1,9909.33,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,2,9810.52,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-10,KSKC-Cilegon,Konstruksi,1,1142.49,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,4588.51,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-10,KSKC-Kendari,Kehutanan,1,993.59,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,2364.6,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-14,KSKC-Samarinda,Pertambangan Batu Bara,1,1432.89,0.0,0.0,0.0
+2025-08-31,PAYOR-SYN-15,KSKC-Cilegon,Kehutanan,1,6181.96,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,5832.46,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-02,KSKC-Pekanbaru,Pertambangan Batu Bara,1,1845.91,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-08,KSKC-Palembang,Pertambangan Non-Batu Bara,1,9210.69,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-09,KSKC-Balikpapan,Kehutanan,1,2389.67,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,6784.09,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-10,KSKC-Cilegon,Konstruksi,1,15914.87,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,3573.74,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,1841.66,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,5222.65,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-15,KSKC-Balikpapan,Pertambangan Batu Bara,1,3347.83,0.0,0.0,0.0
+2025-09-30,PAYOR-SYN-15,KSKC-Palembang,Pertambangan Batu Bara,1,10170.31,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,2,17560.06,4176.33,0.0,0.0
+2025-10-31,PAYOR-SYN-04,KSKC-Balikpapan,Kehutanan,1,3374.2,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-08,KSKC-Palembang,Pertambangan Non-Batu Bara,1,4973.77,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-09,KSKC-Balikpapan,Kehutanan,1,1840.05,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,4757.67,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-10,KSKC-Cilegon,Konstruksi,1,8594.03,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,2558.98,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,1318.72,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,4421.84,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-14,KSKC-Palembang,Pertambangan Batu Bara,1,10252.56,0.0,0.0,0.0
+2025-10-31,PAYOR-SYN-15,KSKC-Balikpapan,Pertambangan Batu Bara,1,2321.16,2321.16,0.0,0.0
+2025-10-31,PAYOR-SYN-15,KSKC-Palembang,Pertambangan Batu Bara,1,7831.14,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,2,13851.76,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-04,KSKC-Balikpapan,Kehutanan,1,2339.45,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-09,KSKC-Balikpapan,Kehutanan,1,1290.42,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-10,KSKC-Cikarang,Transportasi & Logistik,1,2731.25,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,2,19954.27,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,5434.72,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,795.78,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,3621.04,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-14,KSKC-Palembang,Pertambangan Batu Bara,1,5536.38,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-14,KSKC-Pekanbaru,Pertambangan Batu Bara,1,3019.1,0.0,0.0,0.0
+2025-11-30,PAYOR-SYN-15,KSKC-Balikpapan,Pertambangan Batu Bara,1,1294.49,0.0,1294.49,0.0
+2025-11-30,PAYOR-SYN-15,KSKC-Palembang,Pertambangan Batu Bara,1,5491.97,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,9279.39,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-01,KSKC-Bandung,Transportasi & Logistik,1,2581.11,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-04,KSKC-Balikpapan,Kehutanan,1,1304.69,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-08,KSKC-Balikpapan,Kehutanan,1,1608.27,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-09,KSKC-Balikpapan,Kehutanan,1,740.8,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,14175.75,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,4601.4,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,2820.23,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-14,KSKC-Pekanbaru,Pertambangan Batu Bara,1,2093.24,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-15,KSKC-Palembang,Pertambangan Batu Bara,1,3152.8,0.0,0.0,0.0
+2025-12-31,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,2990.33,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,7227.21,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-01,KSKC-Bandung,Transportasi & Logistik,1,1393.8,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-08,KSKC-Balikpapan,Kehutanan,1,868.47,868.47,0.0,0.0
+2026-01-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,9941.43,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,3768.07,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-13,KSKC-Balikpapan,Pertambangan Batu Bara,1,14291.72,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,2019.42,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-14,KSKC-Pekanbaru,Pertambangan Batu Bara,1,1167.39,0.0,0.0,0.0
+2026-01-31,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,2531.81,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,5175.04,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-10,KSKC-Pontianak,Pertambangan Batu Bara,1,14888.87,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,2934.75,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-13,KSKC-Balikpapan,Pertambangan Batu Bara,1,9908.93,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-14,KSKC-Berau,Kehutanan,1,1218.62,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-14,KSKC-Surabaya,Pertambangan Batu Bara,1,1133.71,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-15,KSKC-Medan,Pertambangan Batu Bara,1,4010.15,0.0,0.0,0.0
+2026-02-28,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,2073.3,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-01,KP-Jakarta,Pertambangan Non-Batu Bara,1,3122.87,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-10,KSKC-Pontianak,Pertambangan Batu Bara,1,8039.99,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,2101.43,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-10,KSKC-Samarinda,Pertambangan Batu Bara,1,4629.62,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-13,KSKC-Balikpapan,Pertambangan Batu Bara,1,5526.13,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-14,KSKC-Surabaya,Pertambangan Batu Bara,1,786.04,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-15,KSKC-Medan,Pertambangan Batu Bara,1,2165.48,0.0,0.0,0.0
+2026-03-31,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,1614.78,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,5933.59,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-10,KSKC-Pontianak,Transportasi & Logistik,1,1268.1,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-10,KSKC-Samarinda,Pertambangan Batu Bara,1,3209.87,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-13,KSKC-Cilegon,Konstruksi,1,4093.91,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-13,KSKC-Medan,Pertambangan Batu Bara,1,5996.76,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-14,KSKC-Surabaya,Pertambangan Batu Bara,1,438.37,0.0,0.0,0.0
+2026-04-30,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,1156.26,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-10,KSKC-Cilegon,Transportasi & Logistik,1,3204.14,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-10,KSKC-Kendari,Pertambangan Batu Bara,1,8541.27,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-10,KSKC-Palembang,Pertambangan Non-Batu Bara,1,11602.42,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-10,KSKC-Samarinda,Pertambangan Batu Bara,1,1790.12,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-13,KSKC-Cilegon,Konstruksi,1,3466.18,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-13,KSKC-Medan,Pertambangan Batu Bara,1,3238.25,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,1832.16,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-14,KSKC-Cilegon,Pertambangan Batu Bara,1,1654.69,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-15,KSKC-Balikpapan,Pertambangan Batu Bara,1,2228.61,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-15,KSKC-Cilegon,Kehutanan,1,6795.32,0.0,0.0,0.0
+2026-05-31,PAYOR-SYN-15,KSKC-Pekanbaru,Pertambangan Batu Bara,1,697.74,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-10,KSKC-Kendari,Pertambangan Batu Bara,1,5921.95,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-10,KSKC-Palembang,Pertambangan Non-Batu Bara,1,8044.34,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-13,KSKC-Cilegon,Konstruksi,1,2838.44,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-13,KSKC-Pontianak,Transportasi & Logistik,1,1551.23,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-14,KSKC-Cilegon,Pertambangan Batu Bara,1,1274.11,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-15,KSKC-Balikpapan,Pertambangan Batu Bara,1,1545.17,0.0,0.0,0.0
+2026-06-30,PAYOR-SYN-15,KSKC-Cilegon,Kehutanan,1,3669.47,0.0,0.0,0.0

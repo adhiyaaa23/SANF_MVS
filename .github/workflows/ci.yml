@@ -1,0 +1,39 @@
+name: SANF RMIS MVS v1.0.0 CI & QA Gate
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  verify-mvs-and-case-study:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Build Synthetic RMIS Data Warehouse & MVS v1.0.0 Artifacts
+        run: |
+          python 09_Working_PoC_Prototype/01_generate_synthetic_dw.py
+          python 09_Working_PoC_Prototype/02_sql_views_and_backtest.py
+          python 09_Working_PoC_Prototype/03_build_mvs_tableau_and_excel.py
+
+      - name: Run MVS v1.0.0 Mathematical Invariant & Streamlit AppTest Suite
+        run: |
+          pytest 09_Working_PoC_Prototype/tests/test_mvs_detect.py -v
+
+      - name: Run End-to-End Case Study Integrity QA Check (Phase 7)
+        run: |
+          python tools/qa_check.py --phase 7

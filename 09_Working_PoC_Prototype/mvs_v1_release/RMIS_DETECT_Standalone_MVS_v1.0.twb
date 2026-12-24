@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version='18.1' source-build='2023.3.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+  </preferences>
+  <datasources>
+    <datasource caption='RMIS_MVS_DETECT_RollRate_Synthetic' inline='true' name='federated.rmis_mvs_detect' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='07_mvs_rollrate_ci_1m_3m' name='textscan.rmis_csv'>
+            <connection class='textscan' directory='Data' filename='07_mvs_rollrate_ci_1m_3m.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.rmis_csv' name='07_mvs_rollrate_ci_1m_3m.csv' table='[07_mvs_rollrate_ci_1m_3m#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='string' name='window_mode' ordinal='0' />
+            <column datatype='string' name='origin_month' ordinal='1' />
+            <column datatype='string' name='product_scheme' ordinal='2' />
+            <column datatype='string' name='origin_bucket' ordinal='3' />
+            <column datatype='string' name='dest_bucket' ordinal='4' />
+            <column datatype='integer' name='origin_contract_n' ordinal='5' />
+            <column datatype='integer' name='transition_contract_k' ordinal='6' />
+            <column datatype='real' name='origin_principal_juta' ordinal='7' />
+            <column datatype='real' name='transition_principal_juta' ordinal='8' />
+            <column datatype='real' name='roll_rate_bal_pct' ordinal='9' />
+            <column datatype='real' name='bootstrap_bal_ci95_low' ordinal='10' />
+            <column datatype='real' name='bootstrap_bal_ci95_high' ordinal='11' />
+            <column datatype='real' name='roll_rate_cnt_pct' ordinal='12' />
+            <column datatype='real' name='wilson_cnt_ci95_low' ordinal='13' />
+            <column datatype='real' name='wilson_cnt_ci95_high' ordinal='14' />
+            <column datatype='string' name='cell_sample_status' ordinal='15' />
+          </columns>
+        </relation>
+      </connection>
+      <column caption='Origin DPD Bucket' datatype='string' name='[origin_bucket]' role='dimension' type='nominal' />
+      <column caption='Destination DPD Bucket' datatype='string' name='[dest_bucket]' role='dimension' type='nominal' />
+      <column caption='Product Scheme' datatype='string' name='[product_scheme]' role='dimension' type='nominal' />
+      <column caption='Window Mode (1M / 3M Rolling)' datatype='string' name='[window_mode]' role='dimension' type='nominal' />
+      <column caption='Origin Month' datatype='string' name='[origin_month]' role='dimension' type='nominal' />
+      <column caption='Weighted Roll-Rate (Origin Principal %)' datatype='real' name='[Calculation_RollRate_Bal]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([transition_principal_juta]) / TOTAL(SUM([transition_principal_juta]))' />
+      </column>
+      <column caption='Count-Based Roll-Rate (%)' datatype='real' name='[Calculation_RollRate_Cnt]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([transition_contract_k]) / TOTAL(SUM([transition_contract_k]))' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='MVS_DETECT_RollRate_Matrix'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='RMIS_MVS_DETECT_RollRate_Synthetic' name='federated.rmis_mvs_detect' />
+          </datasources>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+          </pane>
+        </panes>
+        <rows>[federated.rmis_mvs_detect].[none:origin_bucket:nk]</rows>
+        <cols>[federated.rmis_mvs_detect].[none:dest_bucket:nk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='RMIS_DETECT_Standalone_MVS_v1'>
+      <style />
+      <size maxheight='768' maxwidth='1366' minheight='768' minwidth='1366' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='92000' id='2' name='MVS_DETECT_RollRate_Matrix' w='96000' x='2000' y='6000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <windows>
+    <window class='worksheet' name='MVS_DETECT_RollRate_Matrix'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+      </cards>
+    </window>
+    <window class='dashboard' maximized='true' name='RMIS_DETECT_Standalone_MVS_v1'>
+      <viewpoints>
+        <viewpoint name='MVS_DETECT_RollRate_Matrix' />
+      </viewpoints>
+    </window>
+  </windows>
+</workbook>

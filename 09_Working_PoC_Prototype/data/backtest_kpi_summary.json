@@ -1,0 +1,51 @@
+{
+  "disclaimer": "100% SYNTHETIC MVS v1.0.0 BACKTEST RESULTS \u2014 NOT ACTUAL SANF INTERNAL PERFORMANCE",
+  "release_version": "v1.0.0 \u2014 Standalone DETECT MVS",
+  "latest_snapshot": "2026-06-30",
+  "total_episodes_evaluated": 28,
+  "kpis": {
+    "KPI_A1_alert_precision_pct": 33.96,
+    "KPI_A1_naive_baseline_precision_pct": 15.55,
+    "KPI_A1_precision_lift_pp": 18.42,
+    "KPI_A2_exposure_weighted_recall_pct": 64.83,
+    "KPI_A2_count_based_recall_pct": 64.29,
+    "KPI_A3_false_alarm_rate_pct": 0.62,
+    "KPI_A3_naive_baseline_far_pct": 3.55,
+    "KPI_A4_median_lead_time_months": 1.0,
+    "KPI_A4_median_lead_time_days_equiv": 30,
+    "KPI_A5_roll_rate_consistency_pct": 100.0,
+    "KPI_A5_max_rre_observed_pct": 0.0
+  },
+  "calibrated_percentile_bands": {
+    "new_delinq_0_to_1_10_pct": {
+      "calibration_basis": "1M_SINGLE (n>=400/bln)",
+      "p75_watch": 3.42,
+      "p90_action": 3.87,
+      "p70_alt_watch": 3.32,
+      "p85_alt_action": 3.67,
+      "p75_full_window": 3.38,
+      "p90_full_window": 3.8,
+      "latest_eval_pct": 3.73
+    },
+    "roll_1_10_to_11_30_pct": {
+      "calibration_basis": "3M_POOLED (n>=5 Guard)",
+      "p75_watch": 21.21,
+      "p90_action": 24.77,
+      "p70_alt_watch": 20.5,
+      "p85_alt_action": 23.53,
+      "p75_full_window": 20.7,
+      "p90_full_window": 23.64,
+      "latest_eval_pct": 12.47
+    },
+    "roll_11_30_to_31_60_pct": {
+      "calibration_basis": "3M_POOLED (n>=5 Guard)",
+      "p75_watch": 41.02,
+      "p90_action": 46.12,
+      "p70_alt_watch": 40.64,
+      "p85_alt_action": 42.77,
+      "p75_full_window": 44.37,
+      "p90_full_window": 52.78,
+      "latest_eval_pct": 56.31
+    }
+  }
+}

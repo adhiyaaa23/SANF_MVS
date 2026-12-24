@@ -1,0 +1,25 @@
+{
+  "release_version": "v1.0.0 (Standalone DETECT Minimum Viable Solution)",
+  "latest_snapshot": "2026-06-30",
+  "schema_and_privacy_gates": {
+    "duplicate_snapshot_contract_keys": 0,
+    "duplicate_origination_contract_keys": 0,
+    "negative_dpd_or_balance_rows": 0,
+    "direct_pii_columns_exposed": 0,
+    "unmasked_id_rows": 0,
+    "factoring_leaked_in_vintage_rows": 0,
+    "all_gates_passed": true
+  },
+  "basis_reconciliation_latest_juta": {
+    "gross_receivable_total_juta": 8804280.21,
+    "gross_0_dpd_juta": 8118717.0,
+    "gross_1_30_dpd_juta": 412770.42,
+    "gross_31_90_dpd_juta": 208970.96,
+    "gross_gt_90_dpd_juta": 63821.83,
+    "ojk_principal_total_juta": 7973724.97,
+    "ojk_lancar_0_10_principal_juta": 7690301.69,
+    "ojk_dpk_proxy_11_90_principal_juta": 222945.58,
+    "ojk_npf_gt_90_principal_juta": 60477.7,
+    "psak109_stage2_gross_ref_juta": 335281.44
+  }
+}

@@ -1,0 +1,31 @@
+flowchart LR
+    subgraph C1["1. DATA & METRICS"]
+        F01["F-01 [PH]: Penjembatan multi-basis metrik<br/>(DPD Kotor vs DPK Pokok OJK vs Stage 2 PSAK 109)<br/>belum eksplisit di layar operasional"]
+        F02["F-02 [PH]: Atribut risiko mikro (Rule 96,<br/>6th/9th installment, relasi grup/payor, agunan)<br/>belum terhubung penuh di view Tableau"]
+    end
+
+    subgraph C2["2. INFORMATION DESIGN"]
+        F03["F-03 [PH]: Hierarki visual belum memisahkan tajam<br/>tampilan Eksekutif vs meja kerja Operasional/KSKC"]
+        F04["F-04 [PH]: Penonjolan visual masih didominasi<br/>saldo statis dibanding pita threshold & leading KRI"]
+    end
+
+    subgraph C3["3. ANALYTICAL PROCESS"]
+        F05["F-05 [PH]: Analitik tunggakan di dashboard masih<br/>berupa static snapshot, belum roll-rate & kohort"]
+        F06["F-06 [PH]: Belum tertanamnya formula/matriks<br/>prioritisasi akun multi-dimensi"]
+    end
+
+    subgraph C4["4. USER & WORKFLOW"]
+        F07["F-07 [PH]: Alur guided drill-down ke kontrak pemicu<br/>terputus sehingga memicu ekspor manual ke Excel"]
+        F08["F-08 [PH]: Status tindak lanjut akun watchlist/LAR<br/>berada di luar dashboard (loop belum tertutup)"]
+    end
+
+    subgraph C5["5. GOVERNANCE"]
+        F09["F-09 [PH]: Risk limit/threshold tingkat komite<br/>belum diterjemahkan ke ambang mikro & kamus KRI"]
+    end
+
+    C1 --> SPINE["ALUR KEPUTUSAN:<br/>DETECT -> DIAGNOSE -> PRIORITIZE"]
+    C2 --> SPINE
+    C3 --> SPINE
+    C4 --> SPINE
+    C5 --> SPINE
+    SPINE --> EFFECT["PELUANG PENINGKATAN UTAMA [C-39]:<br/>Penguatan Kapabilitas Early-Warning, Guided Drill-Down,<br/>dan Prioritisasi Tindak Lanjut Berbasis Peran<br/>pada Dashboard RMIS Tableau SANF"]

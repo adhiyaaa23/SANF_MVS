@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 860" width="1480" height="860" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-main" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F2C59"/>
+    </marker>
+    <marker id="arrow-rib" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 9 5 L 0 8 z" fill="#455A64"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="1480" height="860" fill="#FFFFFF"/>
+
+  <!-- Header Banner -->
+  <g id="header">
+    <rect x="30" y="20" width="1420" height="62" rx="8" fill="#0F2C59"/>
+    <text x="740" y="46" fill="#FFFFFF" font-size="16" font-weight="bold" text-anchor="middle">FISHBONE DIAGRAM (ISHIKAWA) — ROOT CAUSE HYPOTHESES [PH]</text>
+    <text x="740" y="69" fill="#DCE8F8" font-size="12.5" text-anchor="middle">Peluang Penguatan Dashboard RMIS Tableau SANF | Alur Fokus: DETECT → DIAGNOSE → PRIORITIZE</text>
+  </g>
+
+  <!-- Central Spine -->
+  <g id="central-spine">
+    <line x1="60" y1="450" x2="1125" y2="450" stroke="#0F2C59" stroke-width="5" marker-end="url(#arrow-main)"/>
+    <rect x="365" y="434" width="465" height="28" rx="5" fill="#0F2C59"/>
+    <text x="597" y="453" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle">ALUR KEPUTUSAN: DETECT → DIAGNOSE → PRIORITIZE</text>
+  </g>
+
+  <!-- Fish Head (Effect / Opportunity) -->
+  <g id="fish-head">
+    <polygon points="1135,345 1430,345 1455,450 1430,555 1135,555" fill="#E3EFFD" stroke="#0F2C59" stroke-width="3"/>
+    <text x="1290" y="378" fill="#0F2C59" font-size="13" font-weight="bold" text-anchor="middle">[C-39] PELUANG PENINGKATAN</text>
+    <text x="1290" y="397" fill="#1D5D9B" font-size="11" font-weight="bold" text-anchor="middle">(Improvement Opportunity — [PH])</text>
+    <text x="1290" y="424" fill="#102A43" font-size="11.5" text-anchor="middle">Dashboard pemantauan rutin RMIS</text>
+    <text x="1290" y="442" fill="#102A43" font-size="11.5" text-anchor="middle">Tableau berpotensi belum optimal</text>
+    <text x="1290" y="460" fill="#102A43" font-size="11.5" text-anchor="middle">memandu deteksi dini pra-NPF,</text>
+    <text x="1290" y="478" fill="#102A43" font-size="11.5" text-anchor="middle">diagnosis pemicu (guided drill-down),</text>
+    <text x="1290" y="496" fill="#102A43" font-size="11.5" text-anchor="middle">dan prioritisasi tindak lanjut</text>
+    <text x="1290" y="514" fill="#102A43" font-size="11.5" text-anchor="middle">operasional berbasis peran</text>
+    <text x="1290" y="535" fill="#1D5D9B" font-size="10.5" font-style="italic" text-anchor="middle">(Eksekutif vs. Operasional/17 KSKC)</text>
+  </g>
+
+  <!-- RIB 1: Data & Metrics (Top Left) -->
+  <g id="cat1-data-metrics">
+    <line x1="205" y1="150" x2="355" y2="444" stroke="#1D5D9B" stroke-width="3" marker-end="url(#arrow-rib)"/>
+    <rect x="85" y="110" width="240" height="40" rx="6" fill="#1D5D9B"/>
+    <text x="205" y="135" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">1. DATA &amp; METRICS</text>
+
+    <rect x="35" y="182" width="290" height="74" rx="6" fill="#F4F8FD" stroke="#1D5D9B" stroke-width="1.5"/>
+    <text x="47" y="202" fill="#0F2C59" font-size="11" font-weight="bold">F-01 [PH]: Penjembatan Multi-Basis Metrik</text>
+    <text x="47" y="220" fill="#243B53" font-size="10.5">Perbedaan DPD Kotor vs DPK Pokok OJK vs</text>
+    <text x="47" y="236" fill="#243B53" font-size="10.5">Stage 2 PSAK 109 belum tersaji eksplisit</text>
+    <text x="47" y="250" fill="#1D5D9B" font-size="10" font-style="italic">→ Tahap: DETECT &amp; DIAGNOSE</text>
+
+    <rect x="65" y="278" width="300" height="82" rx="6" fill="#F4F8FD" stroke="#1D5D9B" stroke-width="1.5"/>
+    <text x="77" y="298" fill="#0F2C59" font-size="11" font-weight="bold">F-02 [PH]: Keterhubungan Atribut Mikro</text>
+    <text x="77" y="316" fill="#243B53" font-size="10.5">Grading Rule 96, kohort 6th/9th installment,</text>
+    <text x="77" y="332" fill="#243B53" font-size="10.5">relasi grup/payor &amp; agunan belum terhubung</text>
+    <text x="77" y="348" fill="#1D5D9B" font-size="10" font-style="italic">penuh di view Tableau → DETECT-PRIORITIZE</text>
+  </g>
+
+  <!-- RIB 2: Information Design (Top Middle) -->
+  <g id="cat2-information-design">
+    <line x1="565" y1="150" x2="705" y2="430" stroke="#2E7D32" stroke-width="3" marker-end="url(#arrow-rib)"/>
+    <rect x="440" y="110" width="250" height="40" rx="6" fill="#2E7D32"/>
+    <text x="565" y="135" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">2. INFORMATION DESIGN</text>
+
+    <rect x="400" y="182" width="295" height="74" rx="6" fill="#F1F8E9" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="412" y="202" fill="#1B5E20" font-size="11" font-weight="bold">F-03 [PH]: Hierarki Tampilan Berbasis Peran</text>
+    <text x="412" y="220" fill="#243B53" font-size="10.5">Belum memisahkan tajam ringkasan Eksekutif</text>
+    <text x="412" y="236" fill="#243B53" font-size="10.5">vs meja kerja tindakan Operasional / 17 KSKC</text>
+    <text x="412" y="250" fill="#2E7D32" font-size="10" font-style="italic">→ Prinsip Desain Lintas DETECT-PRIORITIZE</text>
+
+    <rect x="430" y="278" width="295" height="82" rx="6" fill="#F1F8E9" stroke="#2E7D32" stroke-width="1.5"/>
+    <text x="442" y="298" fill="#1B5E20" font-size="11" font-weight="bold">F-04 [PH]: Salience &amp; Penanda Pengecualian</text>
+    <text x="442" y="316" fill="#243B53" font-size="10.5">Tampilan didominasi saldo agregat (NPF rendah)</text>
+    <text x="442" y="332" fill="#243B53" font-size="10.5">dibanding pita threshold &amp; anomali leading KRI</text>
+    <text x="442" y="348" fill="#2E7D32" font-size="10" font-style="italic">→ Tahap: DETECT</text>
+  </g>
+
+  <!-- RIB 3: Analytical Process (Top Right) -->
+  <g id="cat3-analytical-process">
+    <line x1="935" y1="150" x2="1070" y2="444" stroke="#C65102" stroke-width="3" marker-end="url(#arrow-rib)"/>
+    <rect x="810" y="110" width="250" height="40" rx="6" fill="#C65102"/>
+    <text x="935" y="135" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">3. ANALYTICAL PROCESS</text>
+
+    <rect x="770" y="182" width="305" height="74" rx="6" fill="#FFF8F1" stroke="#C65102" stroke-width="1.5"/>
+    <text x="782" y="202" fill="#8D3B00" font-size="11" font-weight="bold">F-05 [PH]: Snapshot Statis vs Laju Migrasi</text>
+    <text x="782" y="220" fill="#243B53" font-size="10.5">Berfokus pada saldo akhir periode, belum</text>
+    <text x="782" y="236" fill="#243B53" font-size="10.5">memvisualisasikan roll-rate DPD &amp; kohort kritis</text>
+    <text x="782" y="250" fill="#C65102" font-size="10" font-style="italic">→ Tahap: DETECT &amp; DIAGNOSE</text>
+
+    <rect x="800" y="278" width="305" height="82" rx="6" fill="#FFF8F1" stroke="#C65102" stroke-width="1.5"/>
+    <text x="812" y="298" fill="#8D3B00" font-size="11" font-weight="bold">F-06 [PH]: Formula Prioritisasi Multi-Dimensi</text>
+    <text x="812" y="316" fill="#243B53" font-size="10.5">Belum tertanam matriks pengurutan akun</text>
+    <text x="812" y="332" fill="#243B53" font-size="10.5">(eksposur pokok x sinyal dini x konteks jaminan)</text>
+    <text x="812" y="348" fill="#C65102" font-size="10" font-style="italic">→ Tahap: PRIORITIZE</text>
+  </g>
+
+  <!-- RIB 4: User & Workflow (Bottom Left) -->
+  <g id="cat4-user-workflow">
+    <line x1="330" y1="755" x2="505" y2="466" stroke="#6A1B9A" stroke-width="3" marker-end="url(#arrow-rib)"/>
+    <rect x="205" y="755" width="250" height="40" rx="6" fill="#6A1B9A"/>
+    <text x="330" y="780" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">4. USER &amp; WORKFLOW</text>
+
+    <rect x="175" y="525" width="310" height="80" rx="6" fill="#F8F2FC" stroke="#6A1B9A" stroke-width="1.5"/>
+    <text x="187" y="545" fill="#4A148C" font-size="11" font-weight="bold">F-07 [PH]: Putusnya Alur Guided Drill-Down</text>
+    <text x="187" y="563" fill="#243B53" font-size="10.5">Jalur klik dari sinyal agregat ke kontrak pemicu</text>
+    <text x="187" y="579" fill="#243B53" font-size="10.5">terbatas sehingga memicu ekspor manual ke Excel</text>
+    <text x="187" y="595" fill="#6A1B9A" font-size="10" font-style="italic">→ Tahap: DIAGNOSE</text>
+
+    <rect x="145" y="630" width="310" height="80" rx="6" fill="#F8F2FC" stroke="#6A1B9A" stroke-width="1.5"/>
+    <text x="157" y="650" fill="#4A148C" font-size="11" font-weight="bold">F-08 [PH]: Loop Tindak Lanjut di Luar Sistem</text>
+    <text x="157" y="668" fill="#243B53" font-size="10.5">Status tindak lanjut akun watchlist/LAR tercatat</text>
+    <text x="157" y="684" fill="#243B53" font-size="10.5">terpisah dari dashboard (loop belum tertutup)</text>
+    <text x="157" y="700" fill="#6A1B9A" font-size="10" font-style="italic">→ Tahap: PRIORITIZE</text>
+  </g>
+
+  <!-- RIB 5: Governance (Bottom Right) -->
+  <g id="cat5-governance">
+    <line x1="765" y1="755" x2="925" y2="458" stroke="#37474F" stroke-width="3" marker-end="url(#arrow-rib)"/>
+    <rect x="640" y="755" width="250" height="40" rx="6" fill="#37474F"/>
+    <text x="765" y="780" fill="#FFFFFF" font-size="13" font-weight="bold" text-anchor="middle">5. GOVERNANCE</text>
+
+    <rect x="595" y="565" width="335" height="92" rx="6" fill="#ECEFF1" stroke="#37474F" stroke-width="1.5"/>
+    <text x="607" y="586" fill="#263238" font-size="11" font-weight="bold">F-09 [PH]: Terjemahan Threshold Mikro &amp; Metadata</text>
+    <text x="607" y="604" fill="#243B53" font-size="10.5">Risk limit tingkat Komite MR belum sepenuhnya</text>
+    <text x="607" y="620" fill="#243B53" font-size="10.5">dijabarkan menjadi ambang pemicu operasional</text>
+    <text x="607" y="636" fill="#243B53" font-size="10.5">level segmen/KSKC &amp; kamus KRI tertanam di Tableau</text>
+    <text x="607" y="650" fill="#37474F" font-size="10" font-style="italic">→ Tahap: DETECT &amp; PRIORITIZE</text>
+  </g>
+
+  <!-- Integrity Callout Box -->
+  <g id="integrity-note">
+    <rect x="980" y="715" width="470" height="105" rx="6" fill="#FFFDE7" stroke="#FBC02D" stroke-width="1.5"/>
+    <text x="995" y="737" fill="#5D4037" font-size="11.5" font-weight="bold">Catatan Batas Bukti &amp; Selektivitas:</text>
+    <text x="995" y="756" fill="#3E2723" font-size="10.5">• Seluruh faktor F-01 s.d. F-09 berstatus Hipotesis [PH] yang wajib</text>
+    <text x="995" y="772" fill="#3E2723" font-size="10.5">  divalidasi pada Baseline Audit awal internship.</text>
+    <text x="995" y="788" fill="#3E2723" font-size="10.5">• Fondasi terverifikasi SANF [VF] (Risk DW, Tableau, Rule 96, pantauan</text>
+    <text x="995" y="804" fill="#3E2723" font-size="10.5">  6th/9th installment &amp; LAR, Komite MR, ISO 27001) tidak diasumsikan cacat.</text>
+  </g>
+</svg>

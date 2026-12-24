@@ -1,0 +1,4 @@
+indicator,calibration_basis,baseline_12m_P70_watch,baseline_12m_P75_watch_primary,baseline_12m_P85_action,baseline_12m_P90_action_primary,full_window_P75_watch,full_window_P90_action,latest_observed_pct,latest_signal_status
+new_delinq_0_to_1_10_pct,1M_SINGLE (n>=400/bln),3.32,3.42,3.67,3.87,3.38,3.8,3.73,WATCH (P75–<P90)
+roll_1_10_to_11_30_pct,3M_POOLED (n>=5 Guard),20.5,21.21,23.53,24.77,20.7,23.64,12.47,NORMAL (<P75)
+roll_11_30_to_31_60_pct,3M_POOLED (n>=5 Guard),40.64,41.02,42.77,46.12,44.37,52.78,56.31,ACTION (>=P90)
