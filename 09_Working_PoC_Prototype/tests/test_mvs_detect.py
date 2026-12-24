@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Automated Unit & Mathematical Invariant Test Suite for MVS v1.0.0 (Standalone DETECT).
+Automated Unit, BYOD Data Ingestion, Privacy Shield, & Role-Based UI Test Suite for MVS v1.0.0.
 Verifies:
 1. Data Quality & Privacy Gates (0 duplicates, 0% PII, 0 negative values).
-2. KPI-A5 Roll-Rate Monitoring Consistency (100% row-sum = 100% +/- 0.01%, RRE <= 0.01%, zero-balance edge case).
-3. Non-degenerate percentile calibration bands (P75 <= P90 and P75 < 100.0% via 3M Pooled n>=5 guard).
-4. Strict Factoring (1-6m) & short-tenor exclusion from Conditional Vintage + monotonic non-decreasing curves.
-5. Valid bounds on Wilson 95% CI & Bootstrap 95% CI (0 <= low <= point_estimate <= high <= 100).
-6. Standalone MVS artifacts existence & validity (.xlsx 6-sheet workbook, .twb/.twbx XML/ZIP, markdown docs).
-7. Headless Streamlit AppTest across both root streamlit_app.py and app_rmis_poc.py (all 3 modes + Fallback toggle).
+2. KPI-A5 Roll-Rate Monitoring Consistency & non-degenerate P75/P90 bands.
+3. Wilson & Bootstrap 95% CI bounds and row-sum = 100% invariant.
+4. Strict Factoring exclusion & monotonicity in Conditional Vintage.
+5. Standalone Excel (.xlsx 6-sheet) & Tableau (.twb/.twbx) artifacts.
+6. Live BYOD CSV/Excel Ingestion Engine (flexible Indonesian column aliases, PII auto-drop, SHA-256 ID masking).
+7. Headless Streamlit AppTest across Login Gate -> Executive View -> Operational View -> Branch RLS!
 """
 
 import importlib
@@ -24,6 +24,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REPO_ROOT = ROOT.parent
 sys.path.insert(0, str(ROOT))
 mod_bt = importlib.import_module("02_sql_views_and_backtest")
+lda = importlib.import_module("live_data_adapter")
 
 
 def test_data_quality_and_privacy_gates():
@@ -90,29 +91,62 @@ def test_mvs_excel_and_tableau_artifacts():
         assert "Data/07_mvs_rollrate_ci_1m_3m.csv" in names
 
 
-def test_streamlit_mvs_app_all_modes_fallback_and_root_entrypoint():
+def test_live_byod_csv_ingestion_and_pii_shield():
+    # Generate realistic 12-month sample CSV, inject dummy PII columns, and verify PII is dropped & IDs masked!
+    csv_bytes = lda.generate_template_csv_bytes(include_sample_rows=True)
+    raw_df = lda.read_uploaded_file_to_df(csv_bytes, "sample_upload.csv")
+    raw_df["nama_debitur"] = "PT Contoh Rahasia"
+    raw_df["npwp_nasabah"] = "01.234.567.8-999.000"
+
+    bundle, audit = lda.process_uploaded_rmis_dataframe(raw_df, currency_unit="JUTA", auto_mask_ids=True)
+    assert "nama_debitur" in audit["pii_columns_dropped"]
+    assert "npwp_nasabah" in audit["pii_columns_dropped"]
+    assert audit["months_detected"] == 12
+    assert len(bundle["bridge"]) > 0
+    assert len(bundle["prio"]) > 0
+    assert all(str(gid).startswith("GRP-USR-") for gid in bundle["prio"]["masked_group_id"].unique())
+
+
+def test_streamlit_role_login_executive_operational_and_rls():
     from streamlit.testing.v1 import AppTest
 
-    # 1. Verify root streamlit_app.py entrypoint (used by Streamlit Community Cloud)
+    # 1. Root entrypoint loads Login Portal cleanly
     at_root = AppTest.from_file(str(REPO_ROOT / "streamlit_app.py"), default_timeout=25)
     at_root.run()
     assert not at_root.exception
 
-    # 2. Verify full interactive flows on app_rmis_poc.py across all 4 Command Modules + Fallback toggle
+    # 2. Test full Login -> Executive View -> Operational View -> Branch RLS flow
     at = AppTest.from_file(str(ROOT / "app_rmis_poc.py"), default_timeout=25)
     at.run()
     assert not at.exception
-    # Toggle Fallback Mode ON and OFF in Control Deck
-    at.sidebar.toggle[0].set_value(True).run()
+
+    # Submit Login as Executive View (default index 0)
+    at.button[0].click().run()
     assert not at.exception
-    at.sidebar.toggle[0].set_value(False).run()
-    assert not at.exception
-    # Switch across all 4 Main Command Navigation modules
-    for mod_label in [
-        "🎯 2. Diagnosa Cabang & Prioritas Debitur",
-        "🛡️ 3. Audit Akurasi & Kualitas Data",
-        "📘 4. Panduan Cara Pakai & Kamus Metrik",
-        "📡 1. Radar Deteksi Dini (MVS DETECT)",
+    assert at.session_state["authenticated"] is True
+
+    # Navigate Executive tabs
+    for exec_tab in [
+        "⏳ 2. Kualitas Angkatan Pencairan (Vintage MOB-6/9) & Factoring",
+        "🛡️ 3. Jaminan Kualitas Data, Bukti Backtest & Kamus Eksekutif",
+        "📥 4. Integrasi / Unggah Data Baru (CSV / Excel)",
+        "📡 1. Radar Strategis Portofolio & Konsentrasi (DETECT)",
     ]:
-        at.radio[0].set_value(mod_label).run()
+        at.radio[0].set_value(exec_tab).run()
         assert not at.exception
+
+    # Switch to Operational View (Kantor Pusat) via sidebar role switcher
+    at.sidebar.selectbox[0].set_value("🛠️ OPERATIONAL VIEW (Kantor Pusat) — Analis RMIS & Credit Review").run()
+    assert not at.exception
+    for ops_tab in [
+        "🔬 2. Inspektur Roll-Rate (95% CI), Payor & Simulator Kuantil",
+        "📥 3. Tambah / Unggah Data Asli (CSV / Excel Studio)",
+        "🗄️ 4. Kode Read-Only SQL Views & Kamus Teknis",
+        "🎯 1. Diagnosa Segmen & Antrean Prioritas 3×3 (P1–P4)",
+    ]:
+        at.radio[0].set_value(ops_tab).run()
+        assert not at.exception
+
+    # Switch to Operational View (Cabang / RLS) and confirm zero exceptions
+    at.sidebar.selectbox[0].set_value("🔐 OPERATIONAL VIEW (Cabang / RLS) — Kepala KSKC Daerah").run()
+    assert not at.exception
