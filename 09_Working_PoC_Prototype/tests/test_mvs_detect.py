@@ -98,17 +98,21 @@ def test_streamlit_mvs_app_all_modes_fallback_and_root_entrypoint():
     at_root.run()
     assert not at_root.exception
 
-    # 2. Verify full interactive flows on app_rmis_poc.py
+    # 2. Verify full interactive flows on app_rmis_poc.py across all 4 Command Modules + Fallback toggle
     at = AppTest.from_file(str(ROOT / "app_rmis_poc.py"), default_timeout=25)
     at.run()
     assert not at.exception
-    # Toggle Fallback Mode ON and OFF
-    at.toggle[0].set_value(True).run()
+    # Toggle Fallback Mode ON and OFF in Control Deck
+    at.sidebar.toggle[0].set_value(True).run()
     assert not at.exception
-    at.toggle[0].set_value(False).run()
+    at.sidebar.toggle[0].set_value(False).run()
     assert not at.exception
-    # Switch to Mode 2 & Mode 3
-    at.sidebar.radio[0].set_value("2. Data Quality, Backtest KPI & Governance").run()
-    assert not at.exception
-    at.sidebar.radio[0].set_value("3. Ekstensi Pasca-Gate (DIAGNOSE & PRIORITIZE)").run()
-    assert not at.exception
+    # Switch across all 4 Main Command Navigation modules
+    for mod_label in [
+        "🎯 2. Diagnosa Cabang & Prioritas Debitur",
+        "🛡️ 3. Audit Akurasi & Kualitas Data",
+        "📘 4. Panduan Cara Pakai & Kamus Metrik",
+        "📡 1. Radar Deteksi Dini (MVS DETECT)",
+    ]:
+        at.radio[0].set_value(mod_label).run()
+        assert not at.exception
