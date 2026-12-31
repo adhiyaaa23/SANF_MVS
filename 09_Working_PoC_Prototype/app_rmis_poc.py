@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-app_rmis_poc.py — SANF RMIS Command Center (MVS v1.0.0)
+app_rmis_poc.py — AURA RMIS (Actionable Unified Risk Analytics) — SANF Case Study MVS v1.0.0
 Features:
 1. Role-Based Futuristic Login Portal separating the 2 Core Personas:
    - EXECUTIVE VIEW (Direksi, Komite Manajemen Risiko, Kepala Divisi — Strategic Portfolio Radar)
@@ -382,10 +382,10 @@ def render_futuristic_boot_overlay(boot_token: str) -> None:
             <div class="hud-radar-wrap">
                 <div class="hud-ring-outer"></div>
                 <div class="hud-ring-inner"></div>
-                <div class="hud-core-icon">RMIS</div>
+                <div class="hud-core-icon">AURA</div>
             </div>
-            <div class="hud-boot-title">SANF RMIS COMMAND CENTER</div>
-            <div class="hud-boot-sub">INITIALIZING ROLE-BASED SECURITY &amp; ANALYTICAL ENGINE v1.0.0</div>
+            <div class="hud-boot-title">AURA RMIS · COMMAND CENTER</div>
+            <div class="hud-boot-sub">ACTIONABLE UNIFIED RISK ANALYTICS — SANF MVS v1.0.0</div>
             <div class="hud-progress-track"><div class="hud-progress-fill"></div></div>
             <div class="hud-boot-logs">
                 <div class="boot-line-1">&gt; [01/04] Mounting Read-Only RMIS Data Warehouse &amp; BYOD Adapter... OK</div>
@@ -525,14 +525,14 @@ def render_login_portal(all_kskc_codes: list[str]) -> None:
             """
             <div class="login-hero">
                 <div class="cmd-eyebrow" style="justify-content:center;">
-                    <span class="live-dot"></span> ROLE-BASED ACCESS GATE · COGNITIVE FIT ARCHITECTURE
+                    <span class="live-dot"></span> AURA RMIS · ACTIONABLE UNIFIED RISK ANALYTICS · ROLE-BASED GATE
                 </div>
-                <h1 style="margin:4px 0 6px 0;font-size:1.45rem;font-weight:800;color:#FFFFFF;">
-                    SANF RMIS Operational Decision Command Center
+                <h1 style="margin:4px 0 6px 0;font-size:1.48rem;font-weight:800;color:#FFFFFF;">
+                    AURA RMIS — Operational Decision Command Center
                 </h1>
                 <p style="margin:0;font-size:0.83rem;color:#CBD5E1;line-height:1.5;">
-                    Sesuai rancangan arsitektur studi kasus, tampilan sistem dipisahkan berdasarkan <b>kebutuhan keputusan pengguna</b>
-                    agar eksekutif tidak dibanjiri tabel mikro dan tim operasional langsung fokus pada antrean prioritas tindak lanjut.
+                    Platform <b>AURA RMIS</b> (<i>Actionable Unified Risk Analytics</i>) untuk studi kasus PT Surya Artha Nusantara Finance (SANF)
+                    memisahkan tampilan berdasarkan <b>kebutuhan keputusan pengguna</b> agar eksekutif fokus pada sinyal makro dan tim operasional fokus pada antrean tindak lanjut.
                 </p>
             </div>
 
@@ -561,7 +561,7 @@ def render_login_portal(all_kskc_codes: list[str]) -> None:
         )
 
         with st.container(border=True):
-            st.markdown("#### 🔐 Masuk ke Sistem RMIS (Pilih Peran Tampilan)")
+            st.markdown("#### 🔐 Masuk ke AURA RMIS (Pilih Peran Tampilan)")
             sel_role = st.radio(
                 "Pilih Peran Pengguna (*Role Persona*):",
                 ROLE_PROFILES,
@@ -594,7 +594,7 @@ def render_login_portal(all_kskc_codes: list[str]) -> None:
                 st.caption(
                     "💡 *Catatan Wawancara:* Setelah masuk, Anda juga dapat berpindah antar **Executive View**, **Operational View**, maupun **Unggah Data CSV/Excel** kapan saja melalui panel kiri tanpa perlu mengetik ulang PIN."
                 )
-                submitted = st.form_submit_button("⚡ MASUK KE RMIS COMMAND CENTER", width="stretch")
+                submitted = st.form_submit_button("⚡ MASUK KE AURA RMIS", width="stretch")
                 if submitted:
                     if pin_val.strip() in ("2026", "sanf", "rmis", "1234", ""):
                         st.session_state["authenticated"] = True
@@ -631,6 +631,13 @@ def render_data_upload_studio() -> None:
             st.markdown("##### 📄 Langkah 1 — Unduh Template Standar")
             st.caption(
                 "Belum punya file format snapshot? Unduh template kosong atau **contoh data uji 420 baris (12 bulan)** di bawah, ubah angkanya di Excel, lalu unggah di sebelah kanan:"
+            )
+            st.download_button(
+                label="📊 Unduh Contoh Data Siap Uji 12 Bulan (.xlsx Excel)",
+                data=lda.generate_template_xlsx_bytes(include_sample_rows=True),
+                file_name="contoh_data_snapshot_rmis_12bulan.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                width="stretch",
             )
             st.download_button(
                 label="📥 Unduh Contoh Data Siap Uji 12 Bulan (.csv)",
@@ -715,7 +722,7 @@ def render_data_upload_studio() -> None:
 
 def main():
     st.set_page_config(
-        page_title="SANF RMIS Command Center — Role-Based MVS v1.0.0",
+        page_title="AURA RMIS — Actionable Unified Risk Analytics (SANF MVS v1.0.0)",
         page_icon="⚡",
         layout="wide",
         initial_sidebar_state="expanded",
@@ -747,8 +754,9 @@ def main():
     # GATE 1: ROLE-BASED LOGIN PORTAL (SEPARATING EXECUTIVE VS OPERATIONAL)
     # =========================================================================
     if not st.session_state["authenticated"]:
-        st.sidebar.markdown("### 🔐 GERBANG OTENTIKASI RMIS")
+        st.sidebar.markdown("### 🔐 GERBANG AURA RMIS")
         st.sidebar.caption(
+            "**AURA RMIS** (*Actionable Unified Risk Analytics*)\n\n"
             "Silakan pilih peran tampilan pada kartu login utama:\n\n"
             "• **🏛️ Executive View:** Fokus keputusan makro Direksi & Komite.\n"
             "• **🛠️ Operational View:** Fokus penelusuran cabang, antrean `P1–P4`, *Row-Level Security*, & unggah data asli CSV/Excel."
@@ -925,8 +933,8 @@ def main():
         f"""
         <div class="cmd-header">
             <div>
-                <div class="cmd-eyebrow"><span class="live-dot"></span> SYSTEM ONLINE · {html.escape(role_short)}</div>
-                <h1 class="cmd-title">SANF RMIS — {"Strategic Portfolio Radar (Executive)" if is_exec else "Operational Risk & Action Workbench"}</h1>
+                <div class="cmd-eyebrow"><span class="live-dot"></span> AURA RMIS ONLINE · ACTIONABLE UNIFIED RISK ANALYTICS · {html.escape(role_short)}</div>
+                <h1 class="cmd-title">AURA RMIS — {"Strategic Portfolio Radar (Executive)" if is_exec else "Operational Risk & Action Workbench"}</h1>
                 <p class="cmd-sub">
                     Cut-Off <b>{html.escape(sel_month)}</b> &nbsp;|&nbsp; Wilayah: <b>{html.escape(scope_lbl)}</b> &nbsp;|&nbsp;
                     Skema: <b>{html.escape(SCHEME_LABELS.get(sel_scheme_mvs, sel_scheme_mvs))}</b> ({active_cnt:,} Kontrak Aktif)
@@ -942,11 +950,47 @@ def main():
         unsafe_allow_html=True,
     )
 
+    # Always-Accessible Quick Onboarding Guide ("Cara Pakai & Cara Membaca") for Both Personas
+    with st.expander("🧭 Baru Membuka Dashboard Ini? Klik untuk Panduan Cepat Cara Pakai & Kamus 4 Istilah Risiko (30 Detik)", expanded=False):
+        st.markdown(
+            """
+            <div class="howto-grid">
+                <div class="howto-card">
+                    <div class="howto-step">① Cara Memakai Aplikasi (Sesuai Peran)</div>
+                    <div class="howto-body">
+                        • <b>🏛️ Executive View:</b> Pantau ringkasan makro portofolio nasional, tren <code>3M Pooled</code> vs ambang, &amp; bukti audit.<br>
+                        • <b>🛠️ Operational View:</b> Telusuri cabang/sektor, urutkan antrean <b>P1–P4</b>, <b>klik baris grup debitur</b> untuk melihat riwayat 18 bulan, atau <b>unggah data asli CSV/Excel</b>.<br>
+                        • Ganti peran, periode bulan, atau skema kapan saja lewat panel kontrol di sebelah kiri.
+                    </div>
+                </div>
+                <div class="howto-card">
+                    <div class="howto-step">② Arti 3 Warna Sinyal Peringatan Dini</div>
+                    <div class="howto-body">
+                        🟢 <b>AMAN (&lt; P75):</b> Laju tunggakan masih di kisaran normal historis → pemantauan rutin.<br>
+                        🟠 <b>WATCH (P75–P90):</b> Tunggakan melampaui 75% bulan historis → waspadai segmen terkait.<br>
+                        🔴 <b>ACTION (≥ P90):</b> Lonjakan masuk 10% terburuk historis → segera tinjau cabang &amp; grup prioritas <b>P1</b>.
+                    </div>
+                </div>
+                <div class="howto-card">
+                    <div class="howto-step">③ Mengapa 4 Basis Risiko Dipisahkan?</div>
+                    <div class="howto-body">
+                        • <b>DPD (Piutang Bruto):</b> Hari keterlambatan bayar kontraktual.<br>
+                        • <b>1–10 DPD:</b> Masih <i>Lancar OJK</i> (jendela emas pencegahan dini!).<br>
+                        • <b>DPK (11–90 DPD) &amp; NPF (&gt;90 DPD):</b> Berbasis <i>Pokok Pembiayaan OJK</i>.<br>
+                        • <b>Stage 2 PSAK 109:</b> Klasifikasi akuntansi <i>read-only</i> (tidak sama dgn 31–90 DPD).
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+
+    nat_ref_tag = " [Ref. Nasional]" if is_branch_rls else ""
     # Top 5 Shared Metric-Basis & Signal Cards
     render_hud_kpi_grid(
         [
             {
-                "label": "Total Piutang Bruto",
+                "label": f"Piutang Bruto ({locked_branch})" if is_branch_rls and locked_branch else "Total Piutang Bruto",
                 "val": fmt_rp(tot_gross),
                 "sub": f"Tunggakan Dini 1–30 DPD: {fmt_rp(gross_1_30)} ({gross_1_30 / max(1.0, tot_gross) * 100:.2f}%)",
                 "badge": "BASIS DPD",
@@ -955,7 +999,7 @@ def main():
                 "accent": CYAN,
             },
             {
-                "label": "Pokok Pembiayaan (OJK)",
+                "label": f"Pokok OJK ({locked_branch})" if is_branch_rls and locked_branch else "Pokok Pembiayaan (OJK)",
                 "val": fmt_rp(tot_pokok),
                 "sub": f"DPK: {dpk_pct:.2f}% ({dpk_sign}{dpk_mom_bps:.0f} bps MoM) · Lancar: {pokok_lancar / max(1.0, tot_pokok) * 100:.2f}%",
                 "badge": "BASIS OJK",
@@ -964,25 +1008,25 @@ def main():
                 "accent": ELEC_BLUE,
             },
             {
-                "label": "Sinyal Dini 1: Arus 0 → 1–10 DPD",
+                "label": f"Sinyal Dini 1: 0 → 1–10d{nat_ref_tag}",
                 "val": f"{new_delinq_pct:.2f}%",
-                "sub": f"1M (n={n_orig_0}) · P75={b_new['p75_watch']}% | P90={b_new['p90_action']}%",
+                "sub": f"1M Nasional (n={n_orig_0}) · P75={b_new['p75_watch']}% | P90={b_new['p90_action']}%",
                 "badge": s1_txt,
                 "badge_bg": s1_bg,
                 "badge_fg": s1_fg,
                 "accent": s1_col,
             },
             {
-                "label": "Sinyal Dini 2: Roll 11–30 → 31–60",
+                "label": f"Sinyal Dini 2: 11–30 → 31–60d{nat_ref_tag}",
                 "val": f"{roll_31_3m_pct:.2f}%",
-                "sub": f"3M Pooled (n={n_orig_11_3m}) · P75={b_r31['p75_watch']}% | P90={b_r31['p90_action']}%",
+                "sub": f"3M Nasional (n={n_orig_11_3m}) · P75={b_r31['p75_watch']}% | P90={b_r31['p90_action']}%",
                 "badge": s2_txt,
                 "badge_bg": s2_bg,
                 "badge_fg": s2_fg,
                 "accent": s2_col,
             },
             {
-                "label": "NPF Gross & Ref. Stage 2",
+                "label": f"NPF & Stage 2 ({locked_branch})" if is_branch_rls and locked_branch else "NPF Gross & Ref. Stage 2",
                 "val": f"{npf_pct:.2f}%",
                 "sub": f"Limit Net OJK ≤5,00% · Ref Stage 2: {fmt_rp(gross_stg2)}",
                 "badge": "LAGGING & REF",
@@ -1217,6 +1261,43 @@ def main():
                 f_prio = f_prio[f_prio["economic_sector"] == sec_choice]
 
             ew_queue = f_prio[f_prio["signal_tier"].isin(["S1 (1–10 DPD)", "S2 (11–30 DPD)", "S3 (31–90 DPD)"])].copy()
+            p1_cnt = int((ew_queue["priority_class"].str.startswith("P1")).sum())
+            p1_exp = float(ew_queue.loc[ew_queue["priority_class"].str.startswith("P1"), "group_principal_juta"].sum())
+            fb_now = fb_kskc[fb_kskc["snapshot_date"] == sel_month]
+            peer_med = float(fb_now["cross_kskc_median_early_pct"].iloc[0]) if len(fb_now) > 0 else 0.0
+            cur_early_pct = gross_1_30 / max(1.0, tot_gross) * 100.0
+
+            render_hud_kpi_grid(
+                [
+                    {
+                        "label": "Grup Debitur Masuk Radar (1–90 DPD)",
+                        "val": f"{len(ew_queue)} Grup",
+                        "sub": f"Dari {len(f_prio)} grup korporasi aktif pada filter ini",
+                        "badge": "ONE-OBLIGOR",
+                        "badge_bg": "rgba(0, 229, 255, 0.16)",
+                        "badge_fg": CYAN,
+                        "accent": CYAN,
+                    },
+                    {
+                        "label": "Prioritas Utama P1 (Tinjau Segera)",
+                        "val": f"{p1_cnt} Grup",
+                        "sub": f"Total Eksposur Pokok P1: {fmt_rp(p1_exp)}",
+                        "badge": "🔴 PRIORITAS #1",
+                        "badge_bg": "rgba(244, 63, 94, 0.22)",
+                        "badge_fg": "#FDA4AF",
+                        "accent": CRIMSON,
+                    },
+                    {
+                        "label": "Rasio Dini 1–30 DPD vs Median Cabang",
+                        "val": f"{cur_early_pct:.2f}%",
+                        "sub": f"Median Peer Nasional: {peer_med:.2f}% ({'Di Atas Median' if cur_early_pct > peer_med else 'Terjaga ≤ Median'})",
+                        "badge": "BENCHMARK PEER",
+                        "badge_bg": "rgba(16, 185, 129, 0.20)",
+                        "badge_fg": "#6EE7B7",
+                        "accent": AMBER if cur_early_pct > peer_med else EMERALD,
+                    },
+                ]
+            )
 
             g1, g2 = st.columns(2)
             with g1:
@@ -1418,7 +1499,7 @@ def main():
 
     st.markdown(
         '<div class="hud-footer">'
-        "<b>SANF RMIS COMMAND CENTER — ROLE-BASED MVS v1.0.0</b> &nbsp;·&nbsp; "
+        "<b>AURA RMIS (Actionable Unified Risk Analytics) — SANF Case Study MVS v1.0.0</b> &nbsp;·&nbsp; "
         "Executive &amp; Operational Views + In-Memory CSV/Excel BYOD Adapter (0% PII) &nbsp;·&nbsp; "
         "Muhammad Ad'hiya Hartono (Statistika, Universitas Brawijaya)"
         "</div>",

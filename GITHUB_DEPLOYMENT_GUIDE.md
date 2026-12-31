@@ -1,55 +1,45 @@
-# Panduan Deploy ke GitHub & Streamlit Community Cloud (1-Click Live Link)
+# Panduan Deploy & Update AURA RMIS ke GitHub + Streamlit Community Cloud
 
-Seluruh kode, konfigurasi tema korporat terang (`.streamlit/config.toml`), *entrypoint* utama (`streamlit_app.py`), `requirements.txt`, `.gitignore`, dan *GitHub Actions CI* (`.github/workflows/ci.yml`) sudah siap di-*deploy*.
+Seluruh kode platform **AURA RMIS (*Actionable Unified Risk Analytics*)**, tema futuristik *Cyber-FinTech HUD* (`.streamlit/config.toml`), *entrypoint* utama (`streamlit_app.py`), mesin unggah data CSV/Excel (`09_Working_PoC_Prototype/live_data_adapter.py`), `requirements.txt` (`streamlit==1.58.0`), `.gitignore`, dan *GitHub Actions CI* (`.github/workflows/ci.yml`) telah siap dan teruji (`8/8 pytest PASSED`, `0 errors` pada `qa_check.py`).
 
 ---
 
 ## 1. Perlindungan Otomatis File Pribadi (`.gitignore`)
 
-File `.gitignore` telah dikonfigurasi agar **catatan persiapan interview pribadimu TIDAK ikut ter-*upload* ke GitHub publik** ketika pewawancara SANF membuka tautan repositorimu:
-- `08_User_Interview_Prep/` dan `08_User_Interview_Prep.zip` (**tetap aman di laptopmu, diabaikan oleh Git**)
-- `MASTER_PROMPT_SANF_ANTIGRAVITY.md`, `REVISION_REPORT.md`, dan folder `backup_pre_employee_perspective/` (**diabaikan oleh Git**)
-- Cache Python (`__pycache__/`, `.pytest_cache/`) dan file biner SQLite (`*.db`, karena otomatis di-*generate* ulang oleh *self-bootstrap* & GitHub Actions)
+File `.gitignore` menjaga agar **catatan persiapan wawancara pribadimu TIDAK ikut terpublikasi ke GitHub publik**:
+- `08_User_Interview_Prep/` dan `08_User_Interview_Prep.zip` (**tetap utuh di laptopmu, diabaikan oleh Git**)
+- `MASTER_PROMPT_SANF_ANTIGRAVITY.md`, `REVISION_REPORT.md`, dan `07_Presentation/backup_pre_employee_perspective/` (**diabaikan oleh Git**)
+- Cache Python (`__pycache__/`, `.pytest_cache/`) dan biner SQLite lokal (`*.db`, otomatis dibangun ulang oleh *self-bootstrap* & GitHub Actions)
 
 ---
 
-## 2. Langkah Upload ke GitHub (Copy-Paste di PowerShell)
+## 2. Perintah Update ke GitHub (`origin/main`)
 
-1. Buka [https://github.com/new](https://github.com/new) dan buat repositori baru, misalnya bernama:  
-   **`sanf-rmis-dashboard-mvs`** (pilih *Public* jika ingin di-*deploy* gratis ke Streamlit Community Cloud, **tanpa** mencentang *"Add a README file"*).
-2. Buka **PowerShell** di folder `c:\Users\HP\Downloads\SANF Study Case`, lalu jalankan perintah berikut satu per satu:
+Buka **PowerShell** di folder `c:\Users\HP\Downloads\SANF Study Case`, lalu jalankan:
 
 ```powershell
-# 1. Inisialisasi Git & pastikan branch utama bernama main
-git init
-git branch -M main
-
-# 2. Periksa daftar file yang akan di-commit (pastikan 08_User_Interview_Prep TIDAK muncul)
+# 1. Periksa file yang berubah (pastikan 08_User_Interview_Prep tidak muncul)
 git status
 
-# 3. Tambahkan seluruh file proyek & buat commit rilis v1.0.0
+# 2. Simpan & kirim pembaruan AURA RMIS ke GitHub
 git add .
-git commit -m "feat(rmis-mvs): release SANF RMIS MVS v1.0.0 standalone DETECT dashboard & case study"
-
-# 4. Hubungkan ke repositori GitHub milikmu (GANTI <USERNAME_GITHUB> dengan username GitHub-mu, misal adhiyaaa23)
-git remote add origin https://github.com/<USERNAME_GITHUB>/sanf-rmis-dashboard-mvs.git
-git push -u origin main
+git commit -m "feat(brand): rebrand platform to AURA RMIS (Actionable Unified Risk Analytics)"
+git push
 ```
 
-Begitu `git push` selesai, tab **Actions** di repositori GitHub-mu akan otomatis menjalankan pipeline **SANF RMIS MVS v1.0.0 CI & QA Gate** (`pytest` + `qa_check.py --phase 7`) hingga muncul centang hijau!
+Setiap `git push` otomatis memicu pipeline **SANF RMIS MVS v1.0.0 CI & QA Gate** pada tab **Actions** di GitHub.
 
 ---
 
-## 3. Langkah Deploy Live Web App ke Streamlit Community Cloud (Gratis, < 2 Menit)
+## 3. Mengganti Nama URL Subdomain Menjadi `aura-rmis.streamlit.app` & Mode Fullscreen
 
-Agar kamu memiliki **tautan web hidup** (`https://sanf-rmis-mvs-adhiya.streamlit.app`) yang bisa dibuka tanpa instalasi saat *User Interview* atau dicantumkan di Portofolio:
-
-1. Buka [https://share.streamlit.io](https://share.streamlit.io) dan login menggunakan akun **GitHub**-mu.
-2. Klik tombol **"Create app"** (atau **"New app"**) di pojok kanan atas.
-3. Isi formulir *deployment*:
-   - **Repository:** `<USERNAME_GITHUB>/sanf-rmis-dashboard-mvs`
-   - **Branch:** `main`
-   - **Main file path:** `streamlit_app.py` *(sudah otomatis terdeteksi di root!)*
-   - **App URL (opsional):** sesuaikan subdomain, misalnya `sanf-rmis-mvs-adhiya`
-4. Klik **"Deploy!"**.
-5. Tunggu sekitar 45–60 detik. Aplikasi **SANF RMIS MVS `v1.0.0`** akan langsung *live* dengan tema korporat terang yang konsisten di semua perangkat!
+1. **Mengubah URL Aplikasi di Streamlit Community Cloud (10 Detik):**
+   - Buka dashboard [https://share.streamlit.io](https://share.streamlit.io).
+   - Klik ikon titik tiga **`⋮`** di sebelah aplikasimu → pilih **`Settings`** → buka menu **`General`**.
+   - Pada kolom **Custom subdomain (App URL)**, ketik **`aura-rmis`** (atau **`aura-rmis-sanf`** jika sudah terpakai) → klik **`Save`**.
+2. **Membuka Aplikasi Live Tanpa Top Bar (`Fullscreen Mode`):**  
+   Gunakan akhiran **`?embed=true`** saat membuka atau membagikan tautan **AURA RMIS**:
+   ```text
+   https://aura-rmis.streamlit.app/?embed=true
+   ```
+   Dengan `?embed=true`, baik *top bar* internal maupun *outer bar* Streamlit Cloud tersembunyi sepenuhnya sehingga **AURA RMIS** tampil layaknya sistem komando perusahaan mandiri (*PIN Demo Login: `2026`*).

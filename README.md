@@ -7,7 +7,7 @@
 **Judul Presentasi Final:** *Enhancing Risk Monitoring and Operational Decision-Making Through Action-Oriented RMIS Dashboards at SANF*  
 **Status Proyek Saat Ini:** **Checkpoint 6 + Working MVS `v1.0.0` Prototype Selesai (Siap Presentasi, Live Demo & Deploy Cloud)**  
 
-> **Live Prototype Quickstart (`MVS v1.0.0 — Standalone DETECT`, 100% Synthetic Data):**
+> **Live Prototype Quickstart — `AURA RMIS` (*Actionable Unified Risk Analytics* — MVS `v1.0.0`, 100% Synthetic Default Data, PIN Demo: `2026`):**
 > ```bash
 > pip install -r requirements.txt
 > streamlit run streamlit_app.py
@@ -81,7 +81,8 @@ c:\Users\HP\Downloads\SANF Study Case\
 |   |-- Presentation_QA.md                     # [CP6] Audit 14 kriteria QC & evaluasi 3 perspektif penilai SANF
 |   `-- CHECKPOINT6_PROGRESS.md                # [CP6] Log penyelesaian tahap & keputusan teknis presentasi
 |-- 09_Working_PoC_Prototype/
-|   |-- app_rmis_poc.py                        # [MVS v1.0.0] Aplikasi interaktif Standalone DETECT + Governance + Extensions
+|   |-- app_rmis_poc.py                        # [AURA RMIS v1.0.0] Role-Based Command Center (Executive vs Operational + Cabang RLS)
+|   |-- live_data_adapter.py                   # [MVS v1.0.0] Mesin unggah CSV/Excel in-memory + PII Auto-Shield & SHA-256 Masking
 |   |-- 01_generate_synthetic_dw.py            # [MVS v1.0.0] Pembangkit Synthetic RMIS Data Warehouse (0% PII)
 |   |-- 02_sql_views_and_backtest.py           # [MVS v1.0.0] Mesin SQL Views, 95% Wilson/Bootstrap CI, & Backtest KPI v1.1
 |   |-- 03_build_mvs_tableau_and_excel.py      # [MVS v1.0.0] Pembangkit Excel Management Pack 6-sheet & Tableau .twbx

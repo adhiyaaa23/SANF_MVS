@@ -105,6 +105,18 @@ def test_live_byod_csv_ingestion_and_pii_shield():
     assert len(bundle["bridge"]) > 0
     assert len(bundle["prio"]) > 0
     assert all(str(gid).startswith("GRP-USR-") for gid in bundle["prio"]["masked_group_id"].unique())
+    # Verify dynamic backtest KPIs & KPI-A5 reconciliation run empirically on uploaded data
+    assert 0.0 <= bundle["meta"]["kpis"]["KPI_A1_alert_precision_pct"] <= 100.0
+    assert bundle["meta"]["kpis"]["KPI_A5_roll_rate_consistency_pct"] == 100.0
+
+
+def test_live_byod_excel_xlsx_roundtrip():
+    xlsx_bytes = lda.generate_template_xlsx_bytes(include_sample_rows=True)
+    assert len(xlsx_bytes) > 5000
+    df_x = lda.read_uploaded_file_to_df(xlsx_bytes, "sample_upload.xlsx")
+    bundle_x, audit_x = lda.process_uploaded_rmis_dataframe(df_x, currency_unit="JUTA", auto_mask_ids=True)
+    assert audit_x["months_detected"] == 12
+    assert len(bundle_x["rr_ci"]) > 0
 
 
 def test_streamlit_role_login_executive_operational_and_rls():

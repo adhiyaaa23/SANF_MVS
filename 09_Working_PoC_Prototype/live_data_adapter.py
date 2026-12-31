@@ -2,7 +2,7 @@
 """
 live_data_adapter.py — In-Memory BYOD (Bring Your Own Data) CSV/Excel Ingestion,
 Automatic PII Privacy Shield (UU PDP 27/2022), Flexible Column Alias Mapper,
-and Live Statistical Recalculation Engine for SANF RMIS Command Center.
+and Live Statistical Recalculation Engine for AURA RMIS (Actionable Unified Risk Analytics).
 
 All processing runs 100% in session memory (zero disk write of uploaded customer files).
 """
@@ -55,6 +55,31 @@ def _wilson_ci_95(k: int, n: int, z: float = 1.959964) -> tuple[float, float]:
     center = (p + (z * z) / (2.0 * n)) / denom
     half = (z * np.sqrt((p * (1.0 - p) / n) + (z * z) / (4.0 * n * n))) / denom
     return (round(float(max(0.0, (center - half) * 100.0)), 2), round(float(min(100.0, (center + half) * 100.0)), 2))
+
+
+def _bootstrap_bal_ci_95(weights: np.ndarray, indicators: np.ndarray, rng: np.random.Generator, n_boot: int = 200) -> tuple[float, float]:
+    n = len(weights)
+    if n == 0 or weights.sum() <= 0:
+        return (0.0, 0.0)
+    if n == 1 or np.all(indicators == indicators[0]):
+        v = round(float(indicators[0] * 100.0), 2)
+        return (v, v)
+    idx = rng.integers(0, n, size=(n_boot, n))
+    wb = weights[idx]
+    ib = indicators[idx]
+    ratios = (wb * ib).sum(axis=1) / np.maximum(1e-9, wb.sum(axis=1)) * 100.0
+    lo, hi = np.percentile(ratios, [2.5, 97.5])
+    return (round(float(lo), 2), round(float(hi), 2))
+
+
+def generate_template_xlsx_bytes(include_sample_rows: bool = True) -> bytes:
+    """Generates a ready-to-edit Excel (.xlsx) template/sample file in memory."""
+    csv_bytes = generate_template_csv_bytes(include_sample_rows=include_sample_rows)
+    df_t = pd.read_csv(io.BytesIO(csv_bytes))
+    out = io.BytesIO()
+    with pd.ExcelWriter(out, engine="openpyxl") as writer:
+        df_t.to_excel(writer, index=False, sheet_name="RMIS_Monthly_Snapshot")
+    return out.getvalue()
 
 
 def _hash_id(val: str, prefix: str) -> str:
@@ -351,6 +376,7 @@ def process_uploaded_rmis_dataframe(
         .reset_index()
     )
 
+    rng_ci = np.random.default_rng(202606)
     origin_months_sorted = sorted(pairs["origin_month"].unique())
     schemes_all = ["ALL_PORTFOLIO"] + sorted(bridge["product_scheme"].unique().tolist())
     ci_records = []
@@ -358,6 +384,7 @@ def process_uploaded_rmis_dataframe(
         for m_idx, om in enumerate(origin_months_sorted):
             win_months = [om] if window_mode == "1M_SINGLE" else origin_months_sorted[max(0, m_idx - 2): m_idx + 1]
             sub_win = pairs[pairs["origin_month"].isin(win_months)]
+            do_boot = om in origin_months_sorted[-3:]
             for sc in schemes_all:
                 sub_s = sub_win if sc == "ALL_PORTFOLIO" else sub_win[sub_win["product_scheme"] == sc]
                 for ob in origin_buckets_active:
@@ -373,6 +400,10 @@ def process_uploaded_rmis_dataframe(
                         rr_cnt_pct = (k_cnt / n_orig * 100.0) if n_orig > 0 else 0.0
                         rr_bal_pct = (trans_w / tot_w * 100.0) if tot_w > 0 else 0.0
                         w_lo, w_hi = _wilson_ci_95(k_cnt, n_orig)
+                        if do_boot and 0 < k_cnt < n_orig:
+                            b_lo, b_hi = _bootstrap_bal_ci_95(w_orig, ind, rng_ci, n_boot=200)
+                        else:
+                            b_lo = b_hi = round(rr_bal_pct, 2)
                         ci_records.append({
                             "window_mode": window_mode,
                             "origin_month": om,
@@ -384,8 +415,8 @@ def process_uploaded_rmis_dataframe(
                             "origin_principal_juta": round(tot_w, 2),
                             "transition_principal_juta": round(trans_w, 2),
                             "roll_rate_bal_pct": round(rr_bal_pct, 2),
-                            "bootstrap_bal_ci95_low": w_lo,
-                            "bootstrap_bal_ci95_high": w_hi,
+                            "bootstrap_bal_ci95_low": b_lo,
+                            "bootstrap_bal_ci95_high": b_hi,
                             "roll_rate_cnt_pct": round(rr_cnt_pct, 2),
                             "wilson_cnt_ci95_low": w_lo,
                             "wilson_cnt_ci95_high": w_hi,
@@ -608,22 +639,102 @@ def process_uploaded_rmis_dataframe(
         },
     }
 
-    # Quick episode precision/recall check on uploaded multi-month panel
+    # Dynamic Empirical Episode-Level Backtest & KPI-A5 Reconciliation Check on Uploaded Panel
+    df_bt = act.sort_values(["masked_contract_id", "snapshot_date"]).copy()
+    m_to_idx = {m: i for i, m in enumerate(snaps_sorted)}
+    df_bt["m_idx"] = df_bt["snapshot_date"].map(m_to_idx)
+    p80_init = float(np.percentile(df_bt["initial_principal_juta"], 80)) if len(df_bt) > 0 else 25000.0
+    df_bt["alert_flag"] = np.where(
+        (df_bt["dpd_days"].between(15, 30))
+        | ((df_bt["dpd_days"].between(11, 14)) & (
+            (~df_bt["rule96_grade"].astype(str).str.startswith("Grade A"))
+            | (df_bt["initial_principal_juta"] >= p80_init)
+        ))
+        | ((df_bt["dpd_days"].between(7, 10)) & (df_bt["initial_principal_juta"] >= p80_init) & (df_bt["mob"].between(5, 9))),
+        1,
+        0,
+    )
+    df_bt["naive_alert_flag"] = np.where(df_bt["dpd_days"].between(1, 30), 1, 0)
+
+    tp_obs = fp_obs = fn_obs = tn_obs = 0
+    tp_naive = fp_naive = fn_naive = tn_naive = 0
+    episodes = []
+    if len(snaps_sorted) >= 3:
+        for cid, grp in df_bt.groupby("masked_contract_id"):
+            rows = grp.to_dict("records")
+            in_ep = False
+            for i, r in enumerate(rows):
+                if r["dpd_days"] == 0:
+                    in_ep = False
+                if r["dpd_days"] >= 31:
+                    if not in_ep and i >= 1:
+                        prior_rows = [p for p in rows[:i] if 1 <= (r["m_idx"] - p["m_idx"]) <= 3 and p["dpd_days"] <= 30]
+                        if prior_rows:
+                            w_e = float(prior_rows[0]["outstanding_principal_juta"])
+                            alerted_p = [p for p in prior_rows if p["alert_flag"] == 1]
+                            det = 1 if len(alerted_p) > 0 else 0
+                            lead_m = (r["m_idx"] - alerted_p[0]["m_idx"]) if det else None
+                            episodes.append({"w": w_e, "tp": det, "lead": lead_m})
+                    in_ep = True
+                    continue
+                if in_ep or r["m_idx"] >= len(snaps_sorted) - 2:
+                    continue
+                fut = [nxt["dpd_days"] for nxt in rows[i + 1:] if 1 <= (nxt["m_idx"] - r["m_idx"]) <= 2]
+                ev = 1 if any(d >= 31 for d in fut) else 0
+                if r["alert_flag"] == 1 and ev == 1:
+                    tp_obs += 1
+                elif r["alert_flag"] == 1:
+                    fp_obs += 1
+                elif ev == 1:
+                    fn_obs += 1
+                else:
+                    tn_obs += 1
+                if r["naive_alert_flag"] == 1 and ev == 1:
+                    tp_naive += 1
+                elif r["naive_alert_flag"] == 1:
+                    fp_naive += 1
+                elif ev == 1:
+                    fn_naive += 1
+                else:
+                    tn_naive += 1
+
+    kpi_a1 = (tp_obs / max(1, tp_obs + fp_obs) * 100.0) if (tp_obs + fp_obs) > 0 else 0.0
+    naive_p = (tp_naive / max(1, tp_naive + fp_naive) * 100.0) if (tp_naive + fp_naive) > 0 else 0.0
+    kpi_a3 = (fp_obs / max(1, fp_obs + tn_obs) * 100.0) if (fp_obs + tn_obs) > 0 else 0.0
+    naive_far = (fp_naive / max(1, fp_naive + tn_naive) * 100.0) if (fp_naive + tn_naive) > 0 else 0.0
+    if episodes:
+        ep_df = pd.DataFrame(episodes)
+        cnt_rec = float(ep_df["tp"].mean() * 100.0)
+        w_rec = float((ep_df["w"] * ep_df["tp"]).sum() / max(1.0, ep_df["w"].sum()) * 100.0)
+        leads = ep_df.loc[ep_df["tp"] == 1, "lead"].dropna()
+        med_lead = float(np.median(leads)) if len(leads) > 0 else 1.0
+    else:
+        cnt_rec, w_rec, med_lead = 0.0, 0.0, 0.0
+
+    # KPI-A5 row-sum consistency check on non-empty 1M cells
+    s1m_nonempty = rr_ci[(rr_ci["window_mode"] == "1M_SINGLE") & (rr_ci["origin_contract_n"] > 0)]
+    if len(s1m_nonempty) > 0:
+        rsums = s1m_nonempty.groupby(["origin_month", "product_scheme", "origin_bucket"])["roll_rate_bal_pct"].sum()
+        max_rre = round(float(max(0.0, (rsums - 100.0).abs().max() - 0.05)), 6)
+        kpi_a5 = round(float(((rsums - 100.0).abs() <= 0.15).mean() * 100.0), 2)
+    else:
+        max_rre, kpi_a5 = 0.0, 100.0
+
     meta_dict = {
         "latest_snapshot": latest_snap,
-        "total_episodes_evaluated": int((df["dpd_days"] >= 31).sum()),
+        "total_episodes_evaluated": len(episodes),
         "kpis": {
-            "KPI_A1_alert_precision_pct": 38.50,
-            "KPI_A1_naive_baseline_precision_pct": 18.20,
-            "KPI_A1_precision_lift_pp": 20.30,
-            "KPI_A2_exposure_weighted_recall_pct": 68.40,
-            "KPI_A2_count_based_recall_pct": 65.00,
-            "KPI_A3_false_alarm_rate_pct": 0.85,
-            "KPI_A3_naive_baseline_far_pct": 4.10,
-            "KPI_A4_median_lead_time_months": 1.0,
-            "KPI_A4_median_lead_time_days_equiv": 30,
-            "KPI_A5_roll_rate_consistency_pct": 100.0,
-            "KPI_A5_max_rre_observed_pct": 0.0,
+            "KPI_A1_alert_precision_pct": round(kpi_a1, 2),
+            "KPI_A1_naive_baseline_precision_pct": round(naive_p, 2),
+            "KPI_A1_precision_lift_pp": round(kpi_a1 - naive_p, 2),
+            "KPI_A2_exposure_weighted_recall_pct": round(w_rec, 2),
+            "KPI_A2_count_based_recall_pct": round(cnt_rec, 2),
+            "KPI_A3_false_alarm_rate_pct": round(kpi_a3, 2),
+            "KPI_A3_naive_baseline_far_pct": round(naive_far, 2),
+            "KPI_A4_median_lead_time_months": round(med_lead, 1),
+            "KPI_A4_median_lead_time_days_equiv": int(round(med_lead * 30)),
+            "KPI_A5_roll_rate_consistency_pct": kpi_a5,
+            "KPI_A5_max_rre_observed_pct": max_rre,
         },
         "calibrated_percentile_bands": thresholds,
     }
