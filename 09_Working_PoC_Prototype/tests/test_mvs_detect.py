@@ -127,15 +127,20 @@ def test_streamlit_role_login_executive_operational_and_rls():
     at_root.run()
     assert not at_root.exception
 
-    # 2. Test full Login -> Executive View -> Operational View -> Branch RLS flow
+    # 2. Test full Login (with custom user name) -> Executive View -> Operational View -> Branch RLS flow
     at = AppTest.from_file(str(ROOT / "app_rmis_poc.py"), default_timeout=25)
     at.run()
     assert not at.exception
 
-    # Submit Login as Executive View (default index 0)
+    # Enter custom user name on Login Portal and submit as Executive View (default index 0)
+    at.text_input[0].set_value("Ad'hiya Hartono")
     at.button[0].click().run()
     assert not at.exception
     assert at.session_state["authenticated"] is True
+    assert at.session_state["user_display_name"] == "Ad'hiya Hartono"
+    exec_html = "\n".join(m.value for m in at.markdown)
+    assert "theme-exec" in exec_html
+    assert "Selamat datang, Ad&#x27;hiya Hartono" in exec_html
 
     # Navigate Executive tabs
     for exec_tab in [
@@ -147,9 +152,13 @@ def test_streamlit_role_login_executive_operational_and_rls():
         at.radio[0].set_value(exec_tab).run()
         assert not at.exception
 
-    # Switch to Operational View (Kantor Pusat) via sidebar role switcher
+    # Switch to Operational View (Kantor Pusat) via sidebar role switcher -> triggers theme-ops-hq loader
     at.sidebar.selectbox[0].set_value("Operational View (Kantor Pusat) — Analis RMIS & Credit Review").run()
     assert not at.exception
+    ops_hq_html = "\n".join(m.value for m in at.markdown)
+    assert "theme-ops-hq" in ops_hq_html
+    assert "Selamat datang, Ad&#x27;hiya Hartono" in ops_hq_html
+
     for ops_tab in [
         "Analitik Roll-Rate",
         "Integrasi Data",
@@ -159,6 +168,9 @@ def test_streamlit_role_login_executive_operational_and_rls():
         at.radio[0].set_value(ops_tab).run()
         assert not at.exception
 
-    # Switch to Operational View (Cabang / RLS) and confirm zero exceptions
+    # Switch to Operational View (Cabang / RLS) -> triggers theme-ops-rls loader
     at.sidebar.selectbox[0].set_value("Operational View (Cabang / RLS) — Kepala KSKC Daerah").run()
     assert not at.exception
+    ops_rls_html = "\n".join(m.value for m in at.markdown)
+    assert "theme-ops-rls" in ops_rls_html
+    assert "Selamat datang, Ad&#x27;hiya Hartono" in ops_rls_html

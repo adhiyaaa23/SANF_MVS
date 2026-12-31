@@ -254,6 +254,130 @@ def inject_minimalist_css() -> None:
             }}
 
             /* =========================================================
+               ROLE-DISTINCT POST-LOGIN WELCOME LOADERS
+               ========================================================= */
+            @keyframes ringCounter {{
+                0% {{ transform: rotate(360deg); }}
+                100% {{ transform: rotate(0deg); }}
+            }}
+            @keyframes cellPulseA {{
+                0%, 100% {{ opacity: 0.30; }}
+                50% {{ opacity: 1; }}
+            }}
+            @keyframes cellPulseB {{
+                0%, 100% {{ opacity: 0.95; }}
+                50% {{ opacity: 0.35; }}
+            }}
+            @keyframes shieldDash {{
+                0% {{ stroke-dashoffset: 160; }}
+                70%, 100% {{ stroke-dashoffset: 0; }}
+            }}
+            .aura-welcome-overlay {{
+                position: fixed;
+                inset: 0;
+                z-index: 999998;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            }}
+            .aura-welcome-overlay.theme-exec {{
+                background: radial-gradient(circle at 50% 35%, rgba(34, 211, 238, 0.09), transparent 55%), {BG_CANVAS};
+            }}
+            .aura-welcome-overlay.theme-ops-hq {{
+                background: radial-gradient(circle at 50% 35%, rgba(16, 185, 129, 0.09), transparent 55%), #070C12;
+            }}
+            .aura-welcome-overlay.theme-ops-rls {{
+                background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.09), transparent 55%), #090C14;
+            }}
+            .aura-welcome-card {{
+                width: 100%;
+                max-width: 490px;
+                background: {BG_SURFACE};
+                border: 1px solid rgba(255, 255, 255, 0.10);
+                border-radius: 12px;
+                padding: 28px 28px 24px 28px;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+                text-align: center;
+            }}
+            .theme-exec .aura-welcome-card {{
+                border-color: rgba(34, 211, 238, 0.24);
+            }}
+            .theme-ops-hq .aura-welcome-card {{
+                border-color: rgba(16, 185, 129, 0.24);
+            }}
+            .theme-ops-rls .aura-welcome-card {{
+                border-color: rgba(245, 158, 11, 0.26);
+            }}
+            .aura-welcome-emblem {{
+                width: 56px;
+                height: 56px;
+                margin: 0 auto 16px auto;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }}
+            .aura-radar-outer {{
+                transform-origin: 28px 28px;
+                animation: ringRotate 2.4s linear infinite;
+            }}
+            .aura-radar-inner {{
+                transform-origin: 28px 28px;
+                animation: ringCounter 1.8s linear infinite;
+            }}
+            .aura-grid-c1 {{ animation: cellPulseA 1.1s ease-in-out infinite; }}
+            .aura-grid-c2 {{ animation: cellPulseB 1.1s ease-in-out infinite; }}
+            .aura-shield-path {{
+                stroke-dasharray: 160;
+                animation: shieldDash 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }}
+            .aura-welcome-kicker {{
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.69rem;
+                font-weight: 600;
+                letter-spacing: 0.10em;
+                text-transform: uppercase;
+                margin-bottom: 8px;
+            }}
+            .aura-welcome-title {{
+                font-size: 1.24rem;
+                font-weight: 600;
+                color: #F8FAFC;
+                letter-spacing: -0.015em;
+                margin: 0 0 8px 0;
+                line-height: 1.35;
+            }}
+            .aura-welcome-desc {{
+                font-size: 0.80rem;
+                color: #94A3B8;
+                line-height: 1.55;
+                margin: 0 0 16px 0;
+            }}
+            .aura-stage-row {{
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+                margin-bottom: 18px;
+            }}
+            .aura-stage-pill {{
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.66rem;
+                color: #CBD5E1;
+                background: rgba(255, 255, 255, 0.035);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 5px;
+                padding: 3px 8px;
+            }}
+            .aura-welcome-track {{
+                width: 100%;
+                height: 2px;
+                background: rgba(255, 255, 255, 0.07);
+                border-radius: 2px;
+                overflow: hidden;
+            }}
+
+            /* =========================================================
                ARCHITECTURAL TOP BAR
                ========================================================= */
             .topbar {{
@@ -313,6 +437,11 @@ def inject_minimalist_css() -> None:
                 color: {ACCENT};
                 border-color: rgba(34, 211, 238, 0.25);
                 background: rgba(34, 211, 238, 0.06);
+            }}
+            .meta-tag.user {{
+                color: #F8FAFC;
+                border-color: rgba(255, 255, 255, 0.14);
+                background: rgba(255, 255, 255, 0.05);
             }}
             .meta-tag.warn {{
                 color: #FCD34D;
@@ -625,6 +754,114 @@ def render_boot_loader(boot_token: str) -> None:
     )
 
 
+def render_view_welcome_loader(role_name: str, user_name: str, rls_branch: str, seq: int) -> None:
+    """Renders a role-specific post-login loading screen with personalized welcome greeting."""
+    clean_name = html.escape(user_name.strip() or "Muhammad Ad'hiya Hartono")
+    clean_branch = html.escape(rls_branch if rls_branch and rls_branch != "ALL_NATIONAL" else "KSKC")
+
+    if role_name == ROLE_PROFILES[0]:
+        theme_cls = "theme-exec"
+        kicker_color = ACCENT
+        kicker_text = "Executive View · Strategic Portfolio Radar"
+        desc_text = (
+            "Menyiapkan ikhtisar strategis 4 basis risiko, kurva peringatan dini "
+            "3M Exposure-Pooled (P75/P90), dan rekonsiliasi portofolio nasional."
+        )
+        stages = ["01 Basis OJK & PSAK 109", "02 Ambang P75 / P90", "03 Kohort Vintage"]
+        bar_grad = f"linear-gradient(90deg, {ACCENT}, {BLUE_MUTED})"
+        emblem_svg = (
+            '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">'
+            '<circle cx="28" cy="28" r="24" stroke="rgba(34,211,238,0.16)" stroke-width="1.2"/>'
+            '<g class="aura-radar-outer">'
+            '<circle cx="28" cy="28" r="21" stroke="#22D3EE" stroke-width="1.6" stroke-dasharray="34 22" stroke-linecap="round"/>'
+            '<line x1="28" y1="28" x2="28" y2="9" stroke="#22D3EE" stroke-width="1.5" stroke-linecap="round"/>'
+            "</g>"
+            '<g class="aura-radar-inner">'
+            '<circle cx="28" cy="28" r="12" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="18 14" stroke-linecap="round"/>'
+            "</g>"
+            '<circle cx="28" cy="28" r="3.2" fill="#22D3EE"/>'
+            "</svg>"
+        )
+    elif role_name == ROLE_PROFILES[1]:
+        theme_cls = "theme-ops-hq"
+        kicker_color = "#34D399"
+        kicker_text = "Operational View · Risk Workbench Kantor Pusat"
+        desc_text = (
+            "Memuat meja kerja diagnosis lintas cabang, matriks prioritas grup debitur "
+            "3×3 (P1–P4), serta selang kepercayaan Roll-Rate 95% CI."
+        )
+        stages = ["01 Matriks 3×3 (P1–P4)", "02 Histori Grup 18M", "03 Bootstrap 95% CI"]
+        bar_grad = f"linear-gradient(90deg, {EMERALD}, {ACCENT})"
+        emblem_svg = (
+            '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">'
+            '<rect x="7" y="7" width="11" height="11" rx="2.5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.2" class="aura-grid-c1"/>'
+            '<rect x="22.5" y="7" width="11" height="11" rx="2.5" fill="rgba(244,63,94,0.28)" stroke="#F43F5E" stroke-width="1.3" class="aura-grid-c2"/>'
+            '<rect x="38" y="7" width="11" height="11" rx="2.5" fill="rgba(244,63,94,0.45)" stroke="#F43F5E" stroke-width="1.4" class="aura-grid-c1"/>'
+            '<rect x="7" y="22.5" width="11" height="11" rx="2.5" fill="#132238" stroke="#64748B" stroke-width="1.1"/>'
+            '<rect x="22.5" y="22.5" width="11" height="11" rx="2.5" fill="rgba(245,158,11,0.25)" stroke="#F59E0B" stroke-width="1.3" class="aura-grid-c1"/>'
+            '<rect x="38" y="22.5" width="11" height="11" rx="2.5" fill="rgba(244,63,94,0.28)" stroke="#F43F5E" stroke-width="1.3" class="aura-grid-c2"/>'
+            '<rect x="7" y="38" width="11" height="11" rx="2.5" fill="rgba(16,185,129,0.22)" stroke="#10B981" stroke-width="1.3" class="aura-grid-c2"/>'
+            '<rect x="22.5" y="38" width="11" height="11" rx="2.5" fill="#132238" stroke="#64748B" stroke-width="1.1"/>'
+            '<rect x="38" y="38" width="11" height="11" rx="2.5" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="1.2" class="aura-grid-c1"/>'
+            "</svg>"
+        )
+    else:
+        theme_cls = "theme-ops-rls"
+        kicker_color = "#FBBF24"
+        kicker_text = f"Operational View · Row-Level Security ({clean_branch})"
+        desc_text = (
+            f"Mengaktifkan isolasi data wilayah {clean_branch}, menyaring antrean grup debitur "
+            "prioritas cabang, dan memverifikasi pelindung 0% PII."
+        )
+        stages = [f"01 Isolasi RLS {clean_branch}", "02 Antrean P1 Cabang", "03 SHA-256 & 0% PII"]
+        bar_grad = f"linear-gradient(90deg, {AMBER}, {EMERALD})"
+        emblem_svg = (
+            '<svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">'
+            '<path d="M28 6L46 14V27C46 38.5 38.2 46.8 28 50C17.8 46.8 10 38.5 10 27V14L28 6Z" '
+            'stroke="rgba(245,158,11,0.22)" stroke-width="1.3"/>'
+            '<path d="M28 6L46 14V27C46 38.5 38.2 46.8 28 50C17.8 46.8 10 38.5 10 27V14L28 6Z" '
+            'stroke="#F59E0B" stroke-width="1.8" stroke-linejoin="round" class="aura-shield-path"/>'
+            '<circle cx="28" cy="25" r="5" stroke="#FBBF24" stroke-width="1.5"/>'
+            '<path d="M28 30V36" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>'
+            "</svg>"
+        )
+
+    pills_html = "".join(f'<span class="aura-stage-pill">{html.escape(s)}</span>' for s in stages)
+    st.markdown(
+        f"""
+        <style>
+            @keyframes auraViewFade_{seq} {{
+                0%, 76% {{ opacity: 1; visibility: visible; }}
+                100% {{ opacity: 0; visibility: hidden; pointer-events: none; }}
+            }}
+            @keyframes auraViewBar_{seq} {{
+                0% {{ width: 0%; }}
+                76%, 100% {{ width: 100%; }}
+            }}
+            #aura-welcome-{seq} {{
+                animation: auraViewFade_{seq} 2.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            }}
+            #aura-welcome-bar-{seq} {{
+                height: 100%;
+                background: {bar_grad};
+                animation: auraViewBar_{seq} 1.55s ease-out forwards;
+            }}
+        </style>
+        <div id="aura-welcome-{seq}" class="aura-welcome-overlay {theme_cls}">
+            <div class="aura-welcome-card">
+                <div class="aura-welcome-emblem">{emblem_svg}</div>
+                <div class="aura-welcome-kicker" style="color:{kicker_color};">{kicker_text}</div>
+                <h2 class="aura-welcome-title">Selamat datang, {clean_name}</h2>
+                <p class="aura-welcome-desc">{desc_text}</p>
+                <div class="aura-stage-row">{pills_html}</div>
+                <div class="aura-welcome-track"><div id="aura-welcome-bar-{seq}"></div></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 def style_figure(
     fig: go.Figure,
     title: str,
@@ -789,43 +1026,59 @@ def render_login_portal(all_kskc_codes: list[str]) -> None:
         )
 
         with st.container(border=True):
-            st.markdown("##### Pilih Peran Akses")
+            st.markdown("##### Pilih Peran & Identitas Sesi")
             sel_role = st.radio(
                 "Profil Pengguna",
                 ROLE_PROFILES,
-                index=0,
+                index=ROLE_PROFILES.index(st.session_state.get("user_role", ROLE_PROFILES[0]))
+                if st.session_state.get("user_role") in ROLE_PROFILES
+                else 0,
                 label_visibility="collapsed",
             )
 
-            c_u1, c_u2 = st.columns([1.2, 1.0])
-            with c_u1:
-                if sel_role == ROLE_PROFILES[2]:
-                    default_branch = "KSKC-Balikpapan" if "KSKC-Balikpapan" in all_kskc_codes else all_kskc_codes[0]
-                    sel_rls_branch = st.selectbox(
-                        "Wilayah Wewenang Cabang (Row-Level Security)",
-                        all_kskc_codes,
-                        index=all_kskc_codes.index(default_branch),
-                    )
-                else:
-                    sel_rls_branch = "ALL_NATIONAL"
-                    default_uid = "exec_komite" if sel_role == ROLE_PROFILES[0] else "rmis_analyst_hq"
-                    st.text_input("ID Sesi Simulasi", value=default_uid, disabled=True)
-
-            with c_u2:
-                pin_val = st.text_input(
-                    "Kode Akses Demo (Default: 2026)",
-                    value="2026",
-                    type="password",
-                )
-
             with st.form("rmis_gate_submit_form", border=False):
-                st.caption("Peran tampilan dan sumber data tetap dapat diganti secara instan melalui panel samping setelah masuk.")
+                c_u0, c_u1, c_u2 = st.columns([1.25, 1.15, 0.85])
+                with c_u0:
+                    login_name_val = st.text_input(
+                        "Nama Pengguna",
+                        value=st.session_state.get("user_display_name", "Muhammad Ad'hiya Hartono"),
+                        placeholder="Masukkan nama pengguna...",
+                    )
+                with c_u1:
+                    if sel_role == ROLE_PROFILES[2]:
+                        default_branch = (
+                            st.session_state["rls_branch"]
+                            if st.session_state.get("rls_branch") in all_kskc_codes
+                            else ("KSKC-Balikpapan" if "KSKC-Balikpapan" in all_kskc_codes else all_kskc_codes[0])
+                        )
+                        sel_rls_branch = st.selectbox(
+                            "Wilayah Cabang (RLS)",
+                            all_kskc_codes,
+                            index=all_kskc_codes.index(default_branch),
+                        )
+                    else:
+                        sel_rls_branch = "ALL_NATIONAL"
+                        scope_lbl = "Executive Radar · Nasional" if sel_role == ROLE_PROFILES[0] else "RMIS Workbench · Kantor Pusat"
+                        st.text_input("Cakupan Otorisasi", value=scope_lbl, disabled=True)
+                with c_u2:
+                    pin_val = st.text_input(
+                        "Kode Akses (2026)",
+                        value="2026",
+                        type="password",
+                    )
+
+                st.caption("Layar pemuatan dan ruang kerja akan disesuaikan otomatis berdasarkan peran dan nama pengguna di atas.")
                 submitted = st.form_submit_button("Masuk ke AURA RMIS", width="stretch")
                 if submitted:
                     if pin_val.strip() in ("2026", "sanf", "rmis", "1234", ""):
+                        final_name = login_name_val.strip() or "Muhammad Ad'hiya Hartono"
                         st.session_state["authenticated"] = True
+                        st.session_state["user_display_name"] = final_name
                         st.session_state["user_role"] = sel_role
+                        st.session_state["last_rendered_role"] = sel_role
                         st.session_state["rls_branch"] = sel_rls_branch
+                        st.session_state["welcome_seq"] = int(st.session_state.get("welcome_seq", 0)) + 1
+                        st.session_state["play_welcome_now"] = True
                         st.rerun()
                     else:
                         st.error("Kode akses tidak sesuai. Gunakan kode demo 2026.")
@@ -950,12 +1203,20 @@ def main():
         st.session_state["play_boot_now"] = True
     if "authenticated" not in st.session_state:
         st.session_state["authenticated"] = False
+    if "user_display_name" not in st.session_state:
+        st.session_state["user_display_name"] = "Muhammad Ad'hiya Hartono"
     if "user_role" not in st.session_state:
         st.session_state["user_role"] = ROLE_PROFILES[0]
+    if "last_rendered_role" not in st.session_state:
+        st.session_state["last_rendered_role"] = ROLE_PROFILES[0]
     if "rls_branch" not in st.session_state:
         st.session_state["rls_branch"] = "ALL_NATIONAL"
     if "data_source_mode" not in st.session_state:
         st.session_state["data_source_mode"] = "SYNTHETIC"
+    if "welcome_seq" not in st.session_state:
+        st.session_state["welcome_seq"] = 0
+    if "play_welcome_now" not in st.session_state:
+        st.session_state["play_welcome_now"] = False
 
     if st.session_state.get("play_boot_now", False):
         render_boot_loader(st.session_state["boot_token"])
@@ -994,7 +1255,9 @@ def main():
     # =========================================================================
     # CLEAN SIDEBAR CONTROLS
     # =========================================================================
+    active_user_name = st.session_state.get("user_display_name", "Muhammad Ad'hiya Hartono")
     st.sidebar.markdown("##### Peran & Sesi")
+    st.sidebar.caption(f"Pengguna aktif: **{active_user_name}**")
     if st.session_state["user_role"] not in ROLE_PROFILES:
         st.session_state["user_role"] = ROLE_PROFILES[0]
     active_role = st.sidebar.selectbox(
@@ -1002,7 +1265,9 @@ def main():
         ROLE_PROFILES,
         index=ROLE_PROFILES.index(st.session_state["user_role"]),
     )
+    role_switched = active_role != st.session_state.get("last_rendered_role")
     st.session_state["user_role"] = active_role
+    st.session_state["last_rendered_role"] = active_role
     is_exec = active_role == ROLE_PROFILES[0]
     is_branch_rls = active_role == ROLE_PROFILES[2]
 
@@ -1019,6 +1284,10 @@ def main():
         st.session_state["rls_branch"] = locked_branch
     else:
         locked_branch = None
+
+    if role_switched:
+        st.session_state["welcome_seq"] = int(st.session_state.get("welcome_seq", 0)) + 1
+        st.session_state["play_welcome_now"] = True
 
     if "custom_bundle" in st.session_state:
         ds_choice = st.sidebar.radio(
@@ -1053,9 +1322,16 @@ def main():
         value=False,
         help="Simulasi pemantauan agregat lintas cabang apabila histori <12 bulan atau akses kontrak dibatasi.",
     )
-    replay_boot = st.sidebar.toggle("Putar Ulang Transisi Awal", value=False)
-    if replay_boot:
-        render_boot_loader(f"replay-{sel_month}-{active_role[:6]}")
+    replay_boot = st.sidebar.toggle("Putar Ulang Layar Sambutan View", value=False)
+    if st.session_state.get("play_welcome_now", False) or replay_boot:
+        seq_num = int(st.session_state.get("welcome_seq", 0)) + (100 if replay_boot else 0)
+        render_view_welcome_loader(
+            active_role,
+            active_user_name,
+            locked_branch or st.session_state.get("rls_branch", "ALL_NATIONAL"),
+            seq_num,
+        )
+        st.session_state["play_welcome_now"] = False
 
     logout_toggle = st.sidebar.toggle("Kembali ke Layar Login", value=False)
     if logout_toggle:
@@ -1147,6 +1423,7 @@ def main():
                 <span class="brand-context">{"Strategic Portfolio Radar" if is_exec else "Operational Risk Workbench"}</span>
             </div>
             <div class="topbar-right">
+                <span class="meta-tag user">Selamat datang, {html.escape(active_user_name)}</span>
                 <span class="meta-tag role"><span class="s-dot cyan"></span>{html.escape(role_short)}</span>
                 <span class="meta-tag">{html.escape(sel_month)} · {active_cnt:,} Kontrak</span>
                 <span class="meta-tag">0% PII</span>
