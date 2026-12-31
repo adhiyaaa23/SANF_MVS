@@ -139,26 +139,26 @@ def test_streamlit_role_login_executive_operational_and_rls():
 
     # Navigate Executive tabs
     for exec_tab in [
-        "⏳ 2. Kualitas Angkatan Pencairan (Vintage MOB-6/9) & Factoring",
-        "🛡️ 3. Jaminan Kualitas Data, Bukti Backtest & Kamus Eksekutif",
-        "📥 4. Integrasi / Unggah Data Baru (CSV / Excel)",
-        "📡 1. Radar Strategis Portofolio & Konsentrasi (DETECT)",
+        "Vintage & Factoring",
+        "Audit & Rekonsiliasi",
+        "Integrasi Data",
+        "Overview & Radar",
     ]:
         at.radio[0].set_value(exec_tab).run()
         assert not at.exception
 
     # Switch to Operational View (Kantor Pusat) via sidebar role switcher
-    at.sidebar.selectbox[0].set_value("🛠️ OPERATIONAL VIEW (Kantor Pusat) — Analis RMIS & Credit Review").run()
+    at.sidebar.selectbox[0].set_value("Operational View (Kantor Pusat) — Analis RMIS & Credit Review").run()
     assert not at.exception
     for ops_tab in [
-        "🔬 2. Inspektur Roll-Rate (95% CI), Payor & Simulator Kuantil",
-        "📥 3. Tambah / Unggah Data Asli (CSV / Excel Studio)",
-        "🗄️ 4. Kode Read-Only SQL Views & Kamus Teknis",
-        "🎯 1. Diagnosa Segmen & Antrean Prioritas 3×3 (P1–P4)",
+        "Analitik Roll-Rate",
+        "Integrasi Data",
+        "SQL & Kamus",
+        "Prioritas & Diagnosa",
     ]:
         at.radio[0].set_value(ops_tab).run()
         assert not at.exception
 
     # Switch to Operational View (Cabang / RLS) and confirm zero exceptions
-    at.sidebar.selectbox[0].set_value("🔐 OPERATIONAL VIEW (Cabang / RLS) — Kepala KSKC Daerah").run()
+    at.sidebar.selectbox[0].set_value("Operational View (Cabang / RLS) — Kepala KSKC Daerah").run()
     assert not at.exception
